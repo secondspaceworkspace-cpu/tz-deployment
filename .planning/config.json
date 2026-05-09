@@ -1,0 +1,14 @@
+{
+  "project": {
+    "name": "TechZone Academy",
+    "version": "1.0.0"
+  },
+  "workflow": {
+    "planning": "standard",
+    "verification": "manual",
+    "research": "enabled"
+  },
+  "intel": {
+    "enabled": true
+  }
+}

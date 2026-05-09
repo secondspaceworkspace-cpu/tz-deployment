@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: #1a1a2e;
+  --card: #ffffff;
+  --card-foreground: #1a1a2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a2e;
+  --primary: #025091;
+  --primary-foreground: #ffffff;
+  --secondary: #f8f9ff;
+  --secondary-foreground: #1a1a2e;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f0f0ff;
+  --accent-foreground: #1a1a2e;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #f1f5f9;
+  --input-background: #ffffff;
+  --switch-background: #cbd5e1;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #025091;
+
+  --accent-blue: #00d2ff;
+  --accent-purple: #025091;
+  --accent-cyan: #00f2fe;
+  --accent-emerald: #00e676;
+  --accent-orange: #ff4b2b;
+  --accent-pink: #e63946;
+  --accent-yellow: #ffc107;
+  --neon-blue: #00d2ff;
+  --neon-purple: #025091;
+
+  --radius: 1rem;
+  --gradient-primary: linear-gradient(135deg, #025091, #00d2ff);
+  --gradient-hero: linear-gradient(135deg, #001f3f 0%, #025091 50%, #00d2ff 100%);
+  --gradient-warm: linear-gradient(135deg, #e63946 0%, #ff4b2b 100%);
+  --gradient-cool: linear-gradient(135deg, #025091 0%, #00d2ff 100%);
+  --gradient-sunset: linear-gradient(135deg, #e63946 0%, #ffc107 100%);
+  --brand-blue: #025091;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-emerald: var(--accent-emerald);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-purple: var(--neon-purple);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    max-width: 100vw;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button, a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  section {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .clean-border {
+    border: 1px solid var(--border);
+  }
+
+  .glass-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(108, 92, 231, 0.06), 0 1px 4px rgba(0,0,0,0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(108, 92, 231, 0.25);
+    box-shadow: 0 8px 40px rgba(108, 92, 231, 0.12), 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gentle-animation {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .colorful-shadow {
+    box-shadow: 0 10px 40px -10px rgba(108, 92, 231, 0.3);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--background); }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--foreground);
+  }
+  h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+  h2 { font-size: 1.875rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+  h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+  p { font-size: 1.125rem; line-height: 1.7; }
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+#courses, #about, #partner, #learning-path, #testimonials, #contact, #our-branches {
+  scroll-margin-top: 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    width: 100%;
+    max-width: 100vw;
+  }
+}
+
+.line-trace-anim {
+  stroke-dasharray: 30 70;
+  stroke-dashoffset: 100;
+  animation: trace-around 10s linear infinite;
+  filter: drop-shadow(0 0 8px var(--accent-cyan));
+  opacity: 0.6;
+}
+
+@keyframes trace-around {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* ───── Marquee ───── */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-scroll-reverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-wrapper {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* Premium Navbar Navigation Links */
+.nav-link {
+  position: relative;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  padding: 6px 4px;
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent-cyan);
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile Responsive Navigation (Drawer specific) */
+@media (max-width: 767px) {
+  .mobile-drawer .nav-link {
+    display: block;
+    font-size: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.25s ease;
+    transform: none !important;
+  }
+  
+  .mobile-drawer .nav-link::after {
+    display: none;
+  }
+  
+  .mobile-drawer .nav-link:hover, 
+  .mobile-drawer .nav-link.active {
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 17px;
+  }
+}
+
+/* Header-specific links that stay the same on mobile */
+.nav-link-header {
+  position: relative;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  padding: 6px 4px;
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-link-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent-cyan);
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.nav-link-header:hover::after, 
+.nav-link-header:active::after,
+.nav-link-header.active::after {
+  width: 100%;
+}
+
+.nav-link-header:hover,
+.nav-link-header.active {
+  color: #ffffff;
+}
+
+
+
+/* ───── Hero Buttons ───── */
+.btn-primary-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 15px 36px;
+  height: 52px;
+  min-width: 180px;
+  background: var(--brand-blue);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 36px;
+  height: 52px;
+  min-width: 220px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+@media (max-width: 640px) {
+  .btn-primary-hero,
+  .btn-secondary-hero {
+    width: 100% !important;
+    justify-content: center;
+  }
+}
+/* ───── Feature Icons ───── */
+.icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #f8f9ff;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.icon-container:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+/* ───── Footer Links ───── */
+.footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: 0;
+}
+
+.footer-link::before {
+  content: '→';
+  position: absolute;
+  left: -15px;
+  opacity: 0;
+  font-size: 14px;
+  color: var(--accent-cyan);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-link:hover {
+  color: var(--accent-cyan) !important;
+  transform: translateX(18px);
+}
+
+.footer-link:hover::before {
+  opacity: 1;
+  left: -18px;
+}
