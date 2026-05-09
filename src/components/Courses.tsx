@@ -1,20 +1,20 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useInView, Variants } from 'framer-motion';
+import { useRef, CSSProperties } from 'react';
 import { ArrowRight, Clock, Signal } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { courses, courseColors } from '../data/courses';
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
   }),
 };
 
 export function Courses() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const navigate = useNavigate();
 
@@ -55,7 +55,7 @@ export function Courses() {
                   initial="hidden"
                   animate={inView ? 'visible' : 'hidden'}
                   className="relative glass-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col"
-                  style={{ '--card-glow': courseColors[originalIndex % courseColors.length].glow } as React.CSSProperties}
+                  style={{ '--card-glow': courseColors[originalIndex % courseColors.length].glow } as CSSProperties & { [key: string]: string | number }}
                   whileHover={{ y: -8, transition: { duration: 0.25 } }}
                   onClick={() => navigate(`/course/${course.id}`)}
                 >
@@ -116,7 +116,7 @@ export function Courses() {
                   initial="hidden"
                   animate={inView ? 'visible' : 'hidden'}
                   className="relative glass-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col"
-                  style={{ '--card-glow': courseColors[originalIndex % courseColors.length].glow } as React.CSSProperties}
+                  style={{ '--card-glow': courseColors[originalIndex % courseColors.length].glow } as CSSProperties & { [key: string]: string | number }}
                   whileHover={{ y: -8, transition: { duration: 0.25 } }}
                   onClick={() => navigate(`/course/${course.id}`)}
                 >
