@@ -31,6 +31,7 @@ export interface Course {
   syllabus: string[];
   modules: CourseModule[];
   partnerBadge?: boolean;
+  brochureUrl?: string;
 }
 
 export const courses: Course[] = [
@@ -38,67 +39,225 @@ export const courses: Course[] = [
     id: 'gen-ai-engineering',
     imgUrl: '/images/AI Engineering Course logo.png',
     title: 'Gen AI Engineering',
-    duration: '6 Months',
+    duration: '3 Months',
     level: 'Advanced',
-    desc: 'Engineer enterprise-grade Generative AI systems, from fine-tuning large models to building complex agentic workflows.',
+    desc: 'Master Generative AI from foundations to advanced engineering. Cover Python, LLM internals, Transformer architectures, Fine-tuning (LoRA/QLoRA), RAG, CrewAI agents, and Vibe Coding.',
     badge: 'Limited Seats',
     badgeColor: '#00d2ff',
     partnerBadge: true,
-    syllabus: ['Model Fine-tuning', 'Agentic Workflows', 'RAG Systems', 'AI Infrastructure'],
+    brochureUrl: '/brochures/Gen AI Engineering Course Brochure.pdf',
+    syllabus: ['Generative AI Foundations', 'Transformer Architectures', 'Fine-Tuning & RLHF', 'Agentic Frameworks', 'Vibe Coding'],
     modules: [
       {
-        title: 'Large Language Models Internals',
-        duration: '6 Weeks',
-        topics: ['Transformer Architecture', 'Tokenization & Embeddings', 'Attention Mechanisms', 'Training at Scale']
+        title: 'Introduction to Generative AI',
+        duration: '1.5 Weeks',
+        topics: [
+          'What is Generative AI?',
+          'Discriminative vs Generative models',
+          'Prompt Engineering Fundamentals',
+          'Zero-shot, One-shot, Few-shot Prompting',
+          'Large Language Models (LLMs) Internals',
+          'How LLMs are trained',
+          'Popular LLMs (GPT, BERT, Gemini)',
+          'Instruction, Context & Chain-of-thought Prompting'
+        ]
+      },
+      {
+        title: 'Python for AI',
+        duration: '1.5 Weeks',
+        topics: [
+          'Python Syntax & IDE Setup (Google Colab)',
+          'Datatypes, Variables & Operators',
+          'String Functions & Eval Method',
+          'Data Structures (List, Tuple, Set, Dictionary)',
+          'Control Flow (Loops & Conditionals)',
+          'Functions & Lambda Expressions',
+          'Inbuilt Libraries (OS, Math, Random, Datetime)'
+        ]
+      },
+      {
+        title: 'Transformer Architecture',
+        duration: '1.5 Weeks',
+        topics: [
+          'Transformer Architecture & Encoder-Decoder Structure',
+          'Self-Attention & Multi-head Attention Mechanisms',
+          'Positional Encoding & Feed-forward Layers',
+          'Training Process Overview',
+          'Text Generation & Autoregressive Models',
+          'Sampling Techniques (Temperature, Top-K, Top-P)',
+          'Beam Search Strategy'
+        ]
       },
       {
         title: 'Fine-Tuning & Optimization',
-        duration: '6 Weeks',
-        topics: ['LoRA & QLoRA', 'PEFT Techniques', 'RLHF (Reinforcement Learning from Human Feedback)', 'Quantization']
+        duration: '1.5 Weeks',
+        topics: [
+          'What is Fine-Tuning? (Pre-training vs Fine-tuning)',
+          'Supervised Fine-tuning & Transfer Learning',
+          'Evaluation Metrics for LLMs',
+          'Parameter-efficient Fine-tuning (LoRA, Adapters)',
+          'Instruction Tuning Techniques',
+          'Reinforcement Learning from Human Feedback (RLHF)'
+        ]
       },
       {
-        title: 'Agentic Frameworks',
-        duration: '6 Weeks',
-        topics: ['Building AI Agents', 'AutoGPT & BabyAGI', 'LangChain Advanced', 'Tool Use & Multi-agent Systems']
+        title: 'API & Model Integration',
+        duration: '1.5 Weeks',
+        topics: [
+          'Understanding APIs & Authentication',
+          'Generating & Managing API Keys',
+          'Security Best Practices for AI Apps',
+          'Rate Limits & Usage Management',
+          'Integrating LLMs into Applications'
+        ]
       },
       {
-        title: 'Production AI Ops',
-        duration: '6 Weeks',
-        topics: ['Serving Models (vLLM, TGI)', 'Monitoring & Evaluation', 'AI Safety & Governance', 'Vector Database Scaling']
+        title: 'Image Generation',
+        duration: '1.5 Weeks',
+        topics: [
+          'Diffusion Models & GANs Overview',
+          'Text-to-Image Generation Fundamentals',
+          'Prompt Crafting for Visual Assets',
+          'Style Control & Quality Tuning',
+          'Ethical Considerations in AI Media',
+          'Practical Implementation of Image AI'
+        ]
+      },
+      {
+        title: 'Agentic Frameworks (CrewAI)',
+        duration: '1.5 Weeks',
+        topics: [
+          'What is CrewAI? (Agents & Crews)',
+          'Solo-agent vs Multi-agent Systems',
+          'Role-based Agent Coordination',
+          'Task-specific LLM-powered Roles',
+          'Tools & Function Calling for Agents',
+          'Collaborative Workflows & Multi-agent Orchestration'
+        ]
+      },
+      {
+        title: 'Vibe Coding & AI Tools',
+        duration: '1 Week',
+        topics: [
+          'Advanced Prompt Writing for Code Generation',
+          'AI-Assisted Debugging & Refactoring',
+          'GitHub Copilot, Cursor & Replit Ghostwriter',
+          'AI Model Selection (Gemini, Claude, LLaMA)',
+          'Conversational Debugging with LLMs',
+          'Generating Test Cases via AI',
+          'Case-Based AI Development Workflows'
+        ]
       }
     ]
   },
   {
     id: 'aiml-engineering',
     imgUrl: '/images/AIML logo.png',
-    title: 'AIML Engineering',
-    duration: '8 Months',
+    title: 'AIML Engineering with Gen AI',
+    duration: '4.5 Months',
     level: 'Beginner to Advanced',
-    desc: 'A comprehensive engineering program covering the entire lifecycle of AI and Machine Learning systems.',
+    desc: 'Equip yourself with the skills to engineer intelligent systems using Machine Learning, Neural Networks, and GenAI. Transform data into action using the generative power of AI to solve real-world problems.',
     badge: 'Certification',
     badgeColor: '#025091',
     partnerBadge: true,
-    syllabus: ['Advanced ML', 'Deep Learning', 'Computer Vision', 'MLOps'],
+    brochureUrl: '/brochures/AIML Engineering Course Brochure.pdf',
+    syllabus: ['SQL & Data Management', 'Python for ML', 'Deep Learning', 'Generative AI', 'MLOps & Azure'],
     modules: [
       {
-        title: 'Core Machine Learning Engineering',
-        duration: '8 Weeks',
-        topics: ['Mathematical Foundations', 'Algorithm Implementation', 'Feature Engineering', 'Model Scalability']
+        title: 'SQL & Data Management',
+        duration: '2 Weeks',
+        topics: [
+          'Database Fundamentals & RDBMS',
+          'Data Management (DDL, DML, DQL)',
+          'Advanced Querying: Joins, Subqueries & Window Functions',
+          'Transaction Control & Data Integrity',
+          'SQL Injection Prevention & Security',
+          'Importing/Exporting Data & External Sources'
+        ]
       },
       {
-        title: 'Advanced Deep Learning',
-        duration: '8 Weeks',
-        topics: ['Neural Architecture Design', 'Computer Vision (CV)', 'Sequence Modeling', 'Optimization Techniques']
+        title: 'Python for Data Science & ML',
+        duration: '3 Weeks',
+        topics: [
+          'Foundational Coding Skills & IDE Setup',
+          'Data Manipulation with NumPy & Pandas',
+          'Data Visualization (Matplotlib & Seaborn)',
+          'Advanced Data Science Tools & Web Scraping',
+          'Regular Expressions & Data Wrangling',
+          'Testing & Unit Tests for Data Projects'
+        ]
       },
       {
-        title: 'Computer Vision & Speech',
-        duration: '8 Weeks',
-        topics: ['Object Detection & Segmentation', 'Image Synthesis', 'Speech-to-Text & Text-to-Speech', 'Signal Processing']
+        title: 'Statistics & Math for ML',
+        duration: '2 Weeks',
+        topics: [
+          'Descriptive Statistics & Probability Distributions',
+          'Inferential Statistics & Hypothesis Testing (ANOVA, Chi-square)',
+          'Linear Algebra: Vectors, Matrices & PCA',
+          'Calculus: Differentiation, Integration & Optimization',
+          'Regression Analysis (Linear, Logistic) & Diagnostics',
+          'Correlation vs. Causation Analysis'
+        ]
       },
       {
-        title: 'MLOps & Deployment',
-        duration: '8 Weeks',
-        topics: ['ML Pipelines (Kubeflow, TFX)', 'Model Versioning (MLflow)', 'Serving on Cloud (AWS/Azure)', 'Edge AI Deployment']
+        title: 'Applied Machine Learning (ML)',
+        duration: '3 Weeks',
+        topics: [
+          'Supervised Learning: Decision Trees, Random Forests, KNN',
+          'Unsupervised Learning: K-Means Clustering, Autoencoders',
+          'Reinforcement Learning: Q-Learning, DQN, Policy Gradients',
+          'Feature Engineering & Model Selection',
+          'Model Tuning & Evaluation Metrics',
+          'Practical Applications: Fraud Detection, Recommendations'
+        ]
+      },
+      {
+        title: 'Neural Networks & Deep Learning',
+        duration: '2 Weeks',
+        topics: [
+          'Neurons & Perceptrons: Building Blocks',
+          'Fully Connected Neural Networks (ANNs)',
+          'Deep Learning Architectures: CNNs & RNNs',
+          'Optimizers & Activation Functions (ReLU, Adam, SoftMax)',
+          'Computer Vision: Image Representation & Channels',
+          'Mastering Gradio for Model Interaction'
+        ]
+      },
+      {
+        title: 'GenAI Foundations & LLMs',
+        duration: '2 Weeks',
+        topics: [
+          'Transformers & Attention Mechanisms',
+          'Large Language Models (LLMs): BERT, GPT, Llama',
+          'Sequence-to-Sequence (Seq2Seq) Models',
+          'Hugging Face Transformer Pipeline',
+          'Transfer Learning in NLP & Fine-tuning GPT',
+          'Statistical & Neural Language Models'
+        ]
+      },
+      {
+        title: 'Advanced GenAI Techniques',
+        duration: '2 Weeks',
+        topics: [
+          'Prompt Engineering: Crafting Effective Prompts',
+          'Retrieval-Augmented Generation (RAG)',
+          'LangChain & LlamaIndex for AI Apps',
+          'Vector Databases: Managing High-Dimensional Data',
+          'ChatGPT Clones & Gemini Integration',
+          'Responsible AI: Ethics, Bias & Fairness'
+        ]
+      },
+      {
+        title: 'AI on Azure & MLOps',
+        duration: '2 Weeks',
+        topics: [
+          'Cloud AI Deployment on Microsoft Azure',
+          'Version Control with Git & Github for Data Science',
+          'MLOps Fundamentals: Pipelines & Lineage',
+          'CI/CD for ML & A/B Testing',
+          'Monitoring Model Performance & Containerization',
+          'Data Governance & Future Trends in GenAI'
+        ]
       }
     ]
   },
@@ -106,33 +265,110 @@ export const courses: Course[] = [
     id: 'data-science-gen-ai',
     imgUrl: '/images/data-science-gen-ai-logo.png',
     title: 'Data Science with Gen AI',
-    duration: '6 Months',
+    duration: '4.5 Months',
     level: 'Beginner to Advanced',
-    desc: 'Master data analysis, machine learning, and generative AI tools to become a complete data scientist.',
+    desc: 'Equip yourself with the latest skills in Data Science by leveraging the power of Generative AI. Master core concepts from data wrangling to model deployment to solve real-world problems.',
     badge: 'Best Seller',
     badgeColor: '#ff6b35',
     partnerBadge: true,
-    syllabus: ['Python & Pandas', 'Machine Learning', 'Deep Learning', 'Generative AI'],
+    brochureUrl: '/brochures/Data Science with Gen AI Course Brochure.pdf',
+    syllabus: ['Excel & SQL Mastery', 'Power BI Visualization', 'Python & Statistics', 'Machine Learning', 'GenAI & Deep Learning'],
     modules: [
       {
+        title: 'Excel for Data Science',
+        duration: '2 Weeks',
+        topics: [
+          'Data Cleaning & Wrangling Techniques',
+          'Advanced Formulas & Statistical Functions',
+          'Pivot Tables & Interactive Charts',
+          'Data Automation & Macros',
+          'Advanced Visualization Templates',
+          'DAX Essentials for Applied Analysis'
+        ]
+      },
+      {
+        title: 'SQL & Database Management',
+        duration: '2 Weeks',
+        topics: [
+          'RDBMS Fundamentals & MySQL Installation',
+          'Data Definition & Manipulation (DDL, DML)',
+          'Data Query Language (DQL) & Advanced Joins',
+          'Subqueries & Window Functions',
+          'Transaction Control Language (TCL)',
+          'Database Security & SQL Injection Prevention'
+        ]
+      },
+      {
+        title: 'Power BI Business Intelligence',
+        duration: '2 Weeks',
+        topics: [
+          'Data Storytelling & Visualization Principles',
+          'Connecting & Transforming Data (Power Query)',
+          'Advanced Data Modeling & Relationships',
+          'Creating Compelling Dashboards',
+          'DAX (Data Analysis Expressions) Basics',
+          'Power BI Service: Publishing & Sharing'
+        ]
+      },
+      {
         title: 'Python for Data Science',
-        duration: '4 Weeks',
-        topics: ['Variables & Data Types', 'Control Flow', 'Functions & Modules', 'NumPy & Pandas', 'Data Visualization with Matplotlib']
+        duration: '3 Weeks',
+        topics: [
+          'Foundational Coding Skills & IDE Setup',
+          'Data Manipulation with NumPy & Pandas',
+          'Visualization with Matplotlib & Seaborn',
+          'Web Scraping & Data Extraction',
+          'Regular Expressions & Pattern Matching',
+          'Testing & Unit Tests for Data Scripts'
+        ]
       },
       {
-        title: 'Applied Machine Learning',
-        duration: '8 Weeks',
-        topics: ['Supervised Learning', 'Unsupervised Learning', 'Model Evaluation & Tuning', 'Ensemble Methods', 'Feature Engineering']
+        title: 'Statistics & Math Essentials',
+        duration: '2 Weeks',
+        topics: [
+          'Descriptive Statistics & Data Distribution',
+          'Inferential Statistics & Hypothesis Testing',
+          'Linear Algebra: Vectors, Matrices & PCA',
+          'Calculus: Differentiation & Optimization',
+          'Regression & Correlation Analysis',
+          'Probability & Distributions for Data Science'
+        ]
       },
       {
-        title: 'Deep Learning Foundations',
-        duration: '6 Weeks',
-        topics: ['Neural Networks Basics', 'TensorFlow & Keras', 'Convolutional Neural Networks (CNNs)', 'Recurrent Neural Networks (RNNs)']
+        title: 'Applied Machine Learning (ML)',
+        duration: '3 Weeks',
+        topics: [
+          'Supervised Learning: Regression & Classification',
+          'Unsupervised Learning: Clustering & Autoencoders',
+          'Model Building, Evaluation & Selection',
+          'Feature Engineering & Data Preparation',
+          'Support Vector Machines (SVM)',
+          'ML Algorithms: KNN, Trees & Ensemble Methods'
+        ]
       },
       {
-        title: 'Generative AI & LLMs',
-        duration: '6 Weeks',
-        topics: ['Introduction to Gen AI', 'Transformers Architecture', 'Fine-Tuning LLMs', 'Building AI Agents', 'Deploying Gen AI Applications']
+        title: 'Deep Learning & Neural Networks',
+        duration: '2 Weeks',
+        topics: [
+          'Artificial Neural Networks (ANNs) Foundations',
+          'Convolutional (CNNs) & Recurrent (RNNs) Networks',
+          'Natural Language Processing (NLP) with LLMs',
+          'Computer Vision & Object Detection',
+          'Optimizers & Activation Functions',
+          'Image & Video Generation Fundamentals'
+        ]
+      },
+      {
+        title: 'GenAI & Project Methodology',
+        duration: '2 Weeks',
+        topics: [
+          'Foundations of GenAI (GANs, VAEs, Transformers)',
+          'Large Language Models (LLMs) for Data Science',
+          'Advanced GenAI: RAG & Prompt Engineering',
+          'CRISP-DM Project Methodology',
+          'Model Deployment with Streamlit & Gradio',
+          'Ethical Considerations & Responsible AI'
+        ]
       }
     ]
   },
@@ -140,33 +376,108 @@ export const courses: Course[] = [
     id: 'data-analytics-gen-ai',
     imgUrl: '/images/Data analytics with gen ai logo.png',
     title: 'Data Analytics with Gen AI',
-    duration: '4 Months',
+    duration: '4.5 Months',
     level: 'Beginner Friendly',
-    desc: 'Learn to analyze data, build dashboards, and leverage AI for actionable business insights.',
+    desc: 'Master the practical skills to analyze data effectively and leverage Generative AI for enhanced insights. Learn to draw conclusions from datasets and inform data-driven decision-making.',
     badge: 'Trending',
     badgeColor: '#667eea',
     partnerBadge: true,
-    syllabus: ['SQL & Excel', 'Power BI', 'Tableau', 'AI Insights'],
+    brochureUrl: '/brochures/Data Analytics with Gen AI Course Brochure.pdf',
+    syllabus: ['Advanced Excel & SQL', 'Power BI Dashboards', 'Python for Analytics', 'Statistics & ML', 'GenAI Tools'],
     modules: [
       {
-        title: 'Data Analytics Fundamentals',
-        duration: '4 Weeks',
-        topics: ['Advanced Excel', 'Data Cleaning', 'Statistical Analysis Basics', 'Exploratory Data Analysis']
+        title: 'Advanced Excel',
+        duration: '2 Weeks',
+        topics: [
+          'Excel Shortcuts & Data Formatting',
+          'Importing Data from Web, Text & CSV',
+          'Text Functions for Data Cleaning',
+          'Data Analysis: Vlookup & Aggregate Functions',
+          'Power Query Editor for Transformation',
+          'Pivot Tables, Charts & Reporting Dashboards'
+        ]
       },
       {
-        title: 'Database Querying with SQL',
-        duration: '4 Weeks',
-        topics: ['RDBMS Concepts', 'Joins & Subqueries', 'Window Functions', 'Query Optimization']
+        title: 'SQL Database Analysis',
+        duration: '2 Weeks',
+        topics: [
+          'Getting Started with MySQL & SQL Syntax',
+          'Data Querying: Select, Where, Order By',
+          'Joins: Inner, Left, Right & Outer',
+          'Aggregate Functions & Grouping Data',
+          'Subqueries, Views & Stored Procedures',
+          'Data Normalization & Relational Models'
+        ]
       },
       {
-        title: 'Data Visualization & BI Tools',
-        duration: '5 Weeks',
-        topics: ['Power BI Dashboards', 'Tableau Storytelling', 'DAX Expressions', 'Connecting Data Sources']
+        title: 'Microsoft Power BI',
+        duration: '2 Weeks',
+        topics: [
+          'Business Intelligence Tools Introduction',
+          'Data Preparation using Power Query',
+          'Data Modeling: Star Schema & Snow Flake',
+          'Interactive Charts: Map, Tree Map & Multi-row Cards',
+          'DAX (Data Analysis Expressions) Implementation',
+          'Creating Professional Analytics Dashboards'
+        ]
       },
       {
-        title: 'AI in Data Analytics',
+        title: 'Python Programming Foundations',
+        duration: '2 Weeks',
+        topics: [
+          'Python Syntax & Google Colab Setup',
+          'Datatypes, Variables & Operators',
+          'Control Flow: Loops & Conditionals',
+          'Data Structures: List, Tuple, Set, Dictionary',
+          'Functions & Lambda Expressions',
+          'Inbuilt Libraries: OS, Math, Random, Datetime'
+        ]
+      },
+      {
+        title: 'Python for Data Analysis',
         duration: '3 Weeks',
-        topics: ['Using AI for Data Prep', 'Automated Insights', 'ChatGPT for Analytics', 'Predictive Modeling Basics']
+        topics: [
+          'File Handling & Regular Expressions',
+          'Pandas: Dataframes & EDA Methods',
+          'Data Cleaning & Visualisation with Pandas',
+          'Matplotlib & Seaborn for Data Stories',
+          'Web Scraping with Beautiful Soup',
+          'NumPy for Numerical Computing'
+        ]
+      },
+      {
+        title: 'Statistics for Analytics',
+        duration: '2 Weeks',
+        topics: [
+          'Statistics Terminologies & Analysis Types',
+          'Descriptive Statistics: Mean, Median, Mode',
+          'Measures of Dispersion: Range, IQR, Std, Skew',
+          'Identifying Data Distributions via Charts',
+          'Applying Stats on Real-time Datasets',
+          'Inferential Statistics Foundations'
+        ]
+      },
+      {
+        title: 'Machine Learning Basics',
+        duration: '2 Weeks',
+        topics: [
+          'Introduction to ML Concepts',
+          'Linear Regression Fundamentals',
+          'Polynomial Regression Overview',
+          'Classification: Logistic Regression',
+          'Model Evaluation for Analysts'
+        ]
+      },
+      {
+        title: 'Gen-AI for Data Analysts',
+        duration: '1 Week',
+        topics: [
+          'AI Tools for Enhanced Data Analysis',
+          'Prompting Techniques for Analysts',
+          'Introduction to Deep Learning Foundations',
+          'Future Horizons of GenAI in Analytics',
+          'Ethical Considerations & AI Impact'
+        ]
       }
     ]
   },
@@ -174,100 +485,253 @@ export const courses: Course[] = [
     id: 'data-engineering',
     imgUrl: '/images/Data engineering logo.png',
     title: 'Data Engineering with Gen AI',
-    duration: '5 Months',
+    duration: '3 Months',
     level: 'Intermediate',
     desc: 'Build robust data pipelines, ETL processes, and scalable data infrastructure with modern tools.',
     badge: null,
     badgeColor: null,
     partnerBadge: true,
-    syllabus: ['Spark & Kafka', 'Snowflake', 'Airflow', 'dbt'],
+    syllabus: ['Intro', 'Linux', 'SQL', 'Data Warehouse', 'Python', 'Big Data - Spark', 'Gen AI + Azure Data Engineer'],
     modules: [
       {
-        title: 'Data Modeling & Architecture',
-        duration: '4 Weeks',
-        topics: ['Data Warehousing Concepts', 'Star & Snowflake Schemas', 'NoSQL Databases', 'Data Lake Architecture']
+        title: 'Introduction & Linux Foundations',
+        duration: '1 Week',
+        topics: ['Course Overview', 'Linux Basics', 'Command Line Interface', 'File Systems']
       },
       {
-        title: 'Distributed Processing',
-        duration: '6 Weeks',
-        topics: ['Hadoop Ecosystem', 'Apache Spark Architecture', 'PySpark Transformations', 'Spark Optimization']
+        title: 'SQL for Data Engineering',
+        duration: '2 Weeks',
+        topics: ['Advanced SQL', 'Query Optimization', 'Data Modeling', 'RDBMS']
       },
       {
-        title: 'Real-Time Streaming',
-        duration: '5 Weeks',
-        topics: ['Apache Kafka Basics', 'Streaming Data Pipelines', 'Kafka Connect & Streams', 'Spark Structured Streaming']
+        title: 'Data Warehousing',
+        duration: '2 Weeks',
+        topics: ['Architecture', 'Star/Snowflake Schemas', 'ETL Processes', 'Cloud Data Warehouses']
       },
       {
-        title: 'Modern Data Stack',
-        duration: '5 Weeks',
-        topics: ['Cloud Data Warehouses (Snowflake/BigQuery)', 'Data Transformations with dbt', 'Orchestration with Airflow', 'Data Governance']
+        title: 'Python for Data Engineering',
+        duration: '2 Weeks',
+        topics: ['Python Basics', 'Pandas & NumPy', 'Automation Scripts', 'API Integrations']
+      },
+      {
+        title: 'Big Data with Spark',
+        duration: '2 Weeks',
+        topics: ['Spark Architecture', 'PySpark', 'Distributed Computing', 'Optimization']
+      },
+      {
+        title: 'Gen AI Integration',
+        duration: '1 Week',
+        topics: ['LLMs for Data Engineering', 'Automating ETL with AI', 'Data Synthetic Generation']
+      },
+      {
+        title: 'Azure Data Engineer',
+        duration: '2 Weeks',
+        topics: ['Azure Data Factory', 'Azure Synapse', 'Azure Databricks', 'Cloud Security']
       }
     ]
   },
   {
     id: 'digital-marketing-ai',
     imgUrl: '/images/Digital Marketing with AI.png',
-    title: 'Digital Marketing with AI',
+    title: 'Digital Marketing with Artificial Intelligence',
     duration: '3 Months',
     level: 'Beginner Friendly',
-    desc: 'Combine digital marketing strategies with AI-powered tools for maximum campaign performance.',
+    desc: 'Equip yourself with practical skills to execute successful digital marketing strategies. Leverage cutting-edge AI tools for optimized performance, deeper audience insights, and automated content creation.',
     badge: 'Filling Fast',
     badgeColor: '#ffc107',
-    syllabus: ['SEO & SEM', 'Meta Ads', 'AI Copywriting', 'Analytics'],
+    brochureUrl: '/brochures/Digital Marketing With AI Course Brochure.pdf',
+    syllabus: ['SEO & SEM Mastery', 'Google Ads & Analytics', 'Social Media Marketing', 'AI Content Creation', 'Email Automation'],
     modules: [
       {
-        title: 'Digital Marketing Core',
-        duration: '3 Weeks',
-        topics: ['Marketing Funnels', 'Target Audience Profiling', 'Brand Positioning', 'Multi-channel Strategy']
+        title: 'Digital Marketing & SEO Foundations',
+        duration: '1 Week',
+        topics: [
+          'Latest Digital Marketing Trends & SMART Goals',
+          'Advanced SEO: On-page & Off-page Techniques',
+          'Keyword Research Tools & Strategies',
+          'Google Search Console Integration',
+          'Introduction to AI Tools in Digital Marketing'
+        ]
       },
       {
-        title: 'AI-Powered Content Creation',
-        duration: '3 Weeks',
-        topics: ['AI Copywriting Tools', 'Generating Visual Assets', 'Content Scaling with AI', 'Social Media Automation']
-      },
-      {
-        title: 'Performance Marketing',
-        duration: '4 Weeks',
-        topics: ['Google Ads Optimization', 'Meta Ads Strategy', 'A/B Testing with AI', 'Programmatic Advertising']
-      },
-      {
-        title: 'SEO & Analytics',
+        title: 'AI Tools & Google Ads Strategy',
         duration: '2 Weeks',
-        topics: ['AI for Keyword Research', 'SEO Content Generation', 'Google Analytics 4', 'Marketing ROI Measurement']
+        topics: [
+          'Google Ads Strategy & Optimization',
+          'Creating Effective Search & Display Campaigns',
+          'Ad Rank, Extensions & Quality Score',
+          'AI for SEO & Content Optimization',
+          'AI for Social Media Scheduling & Analytics'
+        ]
+      },
+      {
+        title: 'WordPress & Brand Strategy',
+        duration: '1 Week',
+        topics: [
+          'Domain Registration & Web Hosting Concepts',
+          'WordPress Installation & Theme Customization',
+          'Installing Essential Plugins & Creating Content',
+          'Google My Business & Local SEO',
+          'Elements of a Brand & Developing Brand Strategy'
+        ]
+      },
+      {
+        title: 'Advanced SEO & Technical Analysis',
+        duration: '2 Weeks',
+        topics: [
+          'Technical SEO: Meta Tags & Descriptions',
+          'Link Building Strategies & Social Signals',
+          'Analyzing Performance with Search Console',
+          'SEO Analysis & Competitive Research',
+          'Content Optimization Workflows'
+        ]
+      },
+      {
+        title: 'Google Ads & Video Marketing',
+        duration: '1 Week',
+        topics: [
+          'Setting up Professional Ads Accounts',
+          'Keyword Match Types & Ad Creation',
+          'Display & Video Campaign Management',
+          'YouTube Marketing & Video SEO',
+          'Monetization Strategies & Video Content'
+        ]
+      },
+      {
+        title: 'Social Media Marketing Ecosystem',
+        duration: '2 Weeks',
+        topics: [
+          'Facebook Marketing: Ads Manager & Pages',
+          'Instagram Algorithms, Reels & Advertising',
+          'LinkedIn for Business & Campaign Creation',
+          'Target Audience Research & Behavior',
+          'Building Your Personal & Business Brand'
+        ]
+      },
+      {
+        title: 'Content, Email & Affiliate Marketing',
+        duration: '2 Weeks',
+        topics: [
+          'Influencer Marketing: Finding & Collaborating',
+          'Content Marketing Strategy & Types',
+          'Email Marketing: List Building & Campaigns',
+          'Advanced Automation & Personalization',
+          'Affiliate Marketing: Strategies for Success'
+        ]
+      },
+      {
+        title: 'Design, Analytics & AI Content',
+        duration: '1 Week',
+        topics: [
+          'Design Thinking with Canva for Visuals',
+          'Google Analytics (GA4): Events & Goals',
+          'Google Data Studio: Reporting & Dashboards',
+          'AI for Video & Graphic Content Creation',
+          'Predictive Analytics in Email Marketing'
+        ]
       }
     ]
   },
   {
     id: 'agentic-app-dev',
     imgUrl: '/images/Agentic Application Dev logo.png',
-    title: 'Agentic Application Dev',
-    duration: '4 Months',
-    level: 'Advanced',
-    desc: 'Learn to build autonomous AI agents and complex agentic workflows using LangChain, CrewAI, and modern LLMs.',
+    title: 'Full Stack Vibe Coding',
+    duration: '2 Months',
+    level: 'Beginner Friendly',
+    desc: 'The world\'s first AI-Only Full Stack Development Course. Build complete web, mobile, and backend applications using only AI prompts. No prior coding knowledge required.',
     badge: 'New Launch',
     badgeColor: '#00d2ff',
     partnerBadge: true,
-    syllabus: ['LangChain', 'CrewAI', 'Multi-agent Systems', 'AutoGPT'],
+    brochureUrl: '/brochures/Full Stack Vibe Coding Course Brochure.pdf',
+    syllabus: ['Prompt Engineering', 'AI Web Development', 'AI-Powered Flutter Apps', 'Firebase & MySQL', 'Full Stack Projects'],
     modules: [
       {
-        title: 'Agentic Foundations',
-        duration: '4 Weeks',
-        topics: ['Introduction to AI Agents', 'Reasoning & Planning', 'Memory Management', 'Tool Use & Function Calling']
+        title: 'Intro to Vibe Coding & Tool Setup',
+        duration: '1 Week',
+        topics: [
+          'What is Vibe Coding? The AI-First Developer',
+          'Tools Setup: ChatGPT, Replit, Cursor, v0.dev, GitHub Copilot',
+          'Build a Personal Portfolio Website (no HTML/CSS knowledge)',
+          'Prompt Engineering for Web/App UI',
+          'Assignment: Build your first 3-page AI website'
+        ]
       },
       {
-        title: 'Multi-Agent Frameworks',
-        duration: '4 Weeks',
-        topics: ['LangGraph & LangChain', 'CrewAI Orchestration', 'Autogen Framework', 'Swarm Architectures']
+        title: 'AI Web Development',
+        duration: '1 Week',
+        topics: [
+          'Build navigation, forms, layouts, and buttons via AI',
+          'Responsive UI styling with AI-generated CSS',
+          'Add logic (form validation) with AI',
+          'Deploy on Netlify/Replit',
+          'Assignment: Complete a full static site with form handling'
+        ]
       },
       {
-        title: 'Advanced Agentic Workflows',
-        duration: '4 Weeks',
-        topics: ['Self-Reflection Loops', 'Error Handling in Agents', 'Collaborative Problem Solving', 'Long-term Autonomy']
+        title: 'AI-powered Flutter Apps',
+        duration: '1 Week',
+        topics: [
+          'Build mobile navigation, forms, and layouts via AI',
+          'Responsive mobile UI styling with AI-generated CSS',
+          'Add mobile logic (form validation) with AI',
+          'Create .apk and .exe installers',
+          'Deployment strategies for mobile applications'
+        ]
       },
       {
-        title: 'Deployment & Scaling',
-        duration: '4 Weeks',
-        topics: ['Agent Hosting', 'Monitoring Agent Performance', 'Safety & Guardrails', 'Enterprise Integration']
+        title: 'Firebase Backend + AI Prompts',
+        duration: '1 Week',
+        topics: [
+          'Setup Firebase Project + Realtime DB via AI',
+          'Connect Web/Flutter app to Firebase Auth & DB',
+          'Store and retrieve data (NoSQL structure prompts)',
+          'Protect routes, enable user registration/login',
+          'Assignment: Build a Feedback App with Firebase'
+        ]
+      },
+      {
+        title: 'MySQL Integration via AI',
+        duration: '1 Week',
+        topics: [
+          'Install MySQL and explore SQL using prompts',
+          'Prompt AI to create tables and CRUD operations',
+          'Build backend APIs using AI prompts',
+          'Connect Web/Flutter app to MySQL backend',
+          'Assignment: CRUD-based blog or task manager'
+        ]
+      },
+      {
+        title: 'Full Stack Project (Web+App+Backend)',
+        duration: '1 Week',
+        topics: [
+          'Plan Project (E-Commerce, LMS, or Booking App)',
+          'Build Frontend UI (Web + Flutter) via AI prompts',
+          'Add Backend integration (Firebase or MySQL)',
+          'Debug + Test across devices (Web + Mobile + Desktop)',
+          'Assignment: Finalize & Deploy Full Stack Project'
+        ]
+      },
+      {
+        title: 'Portfolio + Freelancing',
+        duration: '1 Week',
+        topics: [
+          'Build AI-generated Portfolio Website (with GitHub Projects)',
+          'Freelancing Tips – Fiverr, Upwork, Local Clients',
+          'Resume, LinkedIn, and Demo Video Creation using AI',
+          'Assignment: Launch Portfolio + Apply to 1 job/gig',
+          'Building your personal brand as an AI Developer'
+        ]
+      },
+      {
+        title: 'Bonus Projects + Demo Day',
+        duration: '1 Week',
+        topics: [
+          'Extra Project Ideas – Chatbots, Dashboards, CMS, etc.',
+          'Convert Web → App → .exe using AI pipeline',
+          'Test AI Agent Collaboration (Claude, AutoDev, etc.)',
+          'Final Project Polish + Presentation Prep',
+          'Final Demo Day: Project Showcase & Distribution'
+        ]
       }
     ]
   },
@@ -308,34 +772,75 @@ export const courses: Course[] = [
   {
     id: 'cloud-ai',
     imgUrl: '/images/Cloud with AI logo.png',
-    title: 'Cloud with AI (AWS, Azure, GCP)',
-    duration: '6 Months',
-    level: 'Intermediate',
-    desc: 'Master AI services across AWS, Azure, and GCP. Learn to deploy, scale, and manage AI models in the cloud.',
-    badge: 'Comprehensive',
+    title: 'Cloud Computing & DevOps (AWS & Azure)',
+    duration: '3 Months (60 Hours)',
+    level: 'Professional',
+    desc: 'Unlocking the Future with Cloud Computing. AWS & Azure DevOps training has become an exciting field that can unlock endless career opportunities. Our instructor-led training will help you develop the skills you need to succeed in this dynamic industry through hands-on experience and practical knowledge.',
+    badge: 'Professional',
     badgeColor: '#3a7bd5',
     partnerBadge: true,
-    syllabus: ['AWS SageMaker', 'Azure AI Services', 'Google Vertex AI', 'Multi-cloud AI'],
+    brochureUrl: '/brochures/AWS DevOps Course Broucher 1.pdf',
+    syllabus: ['AWS & Azure DevOps', 'Infrastructure as Code', 'CI/CD Pipelines', 'Docker & Kubernetes'],
     modules: [
       {
-        title: 'AWS AI Ecosystem',
-        duration: '6 Weeks',
-        topics: ['Amazon SageMaker', 'AWS Bedrock', 'Rekognition & Polly', 'Lambda for AI Workflows']
+        title: 'DevOps & Cloud Fundamentals',
+        duration: '2 Weeks',
+        topics: [
+          'DevOps Culture, Agile & CI/CD',
+          'SDLC vs DevOps Lifecycle',
+          'Azure Identity (Active Directory)',
+          'Governance & Compliance'
+        ]
       },
       {
-        title: 'Microsoft Azure AI',
-        duration: '6 Weeks',
-        topics: ['Azure OpenAI Service', 'Azure Machine Learning Studio', 'Cognitive Services', 'Azure AI Search']
+        title: 'Linux, Networking & Version Control',
+        duration: '2 Weeks',
+        topics: [
+          'Linux Architecture & Shell Scripting',
+          'TCP/IP, DNS, HTTP, CIDR',
+          'Git Architecture & Workflows',
+          'Azure Repos & GitHub Integration'
+        ]
       },
       {
-        title: 'Google Cloud AI & Vertex AI',
-        duration: '6 Weeks',
-        topics: ['Vertex AI Platform', 'AutoML', 'BigQuery ML', 'Gemini on GCP']
+        title: 'AWS Cloud Foundations',
+        duration: '2 Weeks',
+        topics: [
+          'IAM, EC2, VPC',
+          'S3, RDS, DynamoDB',
+          'Auto Scaling & Load Balancers',
+          'Azure Compute & Storage Options'
+        ]
       },
       {
-        title: 'Cloud MLOps & Architecture',
-        duration: '6 Weeks',
-        topics: ['Infrastructure as Code for AI', 'Model Serving at Scale', 'Cost Optimization', 'Disaster Recovery for AI']
+        title: 'Infrastructure as Code & Config Management',
+        duration: '2 Weeks',
+        topics: [
+          'Terraform Architecture & State',
+          'Ansible Playbooks & Roles',
+          'Ansible with AWS',
+          'Azure Resource Manager (ARM)'
+        ]
+      },
+      {
+        title: 'CI/CD Pipelines & Containerization',
+        duration: '2 Weeks',
+        topics: [
+          'Jenkins & AWS CodePipeline',
+          'Azure DevOps Pipelines',
+          'Docker Architecture & AWS ECR',
+          'Kubernetes (EKS & AKS)'
+        ]
+      },
+      {
+        title: 'Monitoring & Security',
+        duration: '2 Weeks',
+        topics: [
+          'CloudWatch & CloudTrail',
+          'Azure Monitor & Alerts',
+          'Prometheus, Grafana & ELK',
+          'Network Watcher & Analytics'
+        ]
       }
     ]
   },
@@ -370,6 +875,114 @@ export const courses: Course[] = [
         title: 'Measuring AI Success',
         duration: '3 Weeks',
         topics: ['AI Business Metrics', 'ROI Calculation', 'A/B Testing AI Features', 'Go-to-Market for AI Products']
+      }
+    ]
+  },
+  {
+    id: 'python-django-dev',
+    imgUrl: '/images/python-django-logo.png',
+    title: 'Python Developer with Django',
+    duration: '3 Months',
+    level: 'Beginner to Intermediate',
+    desc: 'Master full-stack web development with Python and Django. Learn to build robust, scalable web applications and manage databases with SQL.',
+    badge: 'Popular',
+    badgeColor: '#4b6cb7',
+    partnerBadge: true,
+    syllabus: ['SQL Foundations', 'Python Programming', 'Django Framework', 'Web Deployment'],
+    modules: [
+      {
+        title: 'SQL & Database Design',
+        duration: '4 Weeks',
+        topics: [
+          'RDBMS Fundamentals & MySQL',
+          'DDL & DML Commands',
+          'Joins & Subqueries',
+          'Database Normalization',
+          'Relational Model Concepts'
+        ]
+      },
+      {
+        title: 'Python Programming',
+        duration: '4 Weeks',
+        topics: [
+          'Python Syntax & Foundations',
+          'Data Structures (Lists, Dicts, Sets)',
+          'Functions & Lambda Expressions',
+          'Object-Oriented Programming (OOP)',
+          'Modules & Package Management'
+        ]
+      },
+      {
+        title: 'Django Web Framework',
+        duration: '4 Weeks',
+        topics: [
+          'Django Architecture (MVT)',
+          'Models, ORM & Migrations',
+          'Views & URL Dispatching',
+          'Templates & Static Files',
+          'Forms & User Authentication'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'ai-essentials',
+    imgUrl: '/images/ai-essentials-logo.png',
+    title: 'AI Essentials',
+    duration: '1 Month',
+    level: 'Beginner',
+    desc: 'Master the fundamental AI tools and techniques to enhance your daily productivity and creativity. From MS Office integration to advanced content generation and AI agents.',
+    badge: 'Beginner Friendly',
+    badgeColor: '#00d2ff',
+    partnerBadge: true,
+    syllabus: [
+      'Computer, Data & AI Fundamentals',
+      'Basics of MS Office & Google Apps',
+      'Generative AI Tools & Prompting',
+      'AI for Productivity & Creativity',
+      'Content Generation (Text, Audio, Video, Images)',
+      'AI Agents'
+    ],
+    modules: [
+      {
+        title: 'Foundations & Productivity Tools',
+        duration: '1 Week',
+        topics: [
+          'Computer & Data Basics',
+          'AI Fundamentals',
+          'MS Office & AI Integration',
+          'Google Apps with AI'
+        ]
+      },
+      {
+        title: 'Generative AI & Prompting',
+        duration: '1 Week',
+        topics: [
+          'GenAI Landscape',
+          'Prompt Engineering Basics',
+          'Advanced Prompting Techniques',
+          'ChatGPT & Gemini for Work'
+        ]
+      },
+      {
+        title: 'AI for Creativity & Content',
+        duration: '1 Week',
+        topics: [
+          'Text to Image/Video/Audio',
+          'Creative AI Workflows',
+          'AI in Digital Content',
+          'Design Tools with AI'
+        ]
+      },
+      {
+        title: 'AI Agents & Future Tech',
+        duration: '1 Week',
+        topics: [
+          'Introduction to AI Agents',
+          'Automating Tasks with Agents',
+          'Personal AI Assistants',
+          'Ethics & Future of AI'
+        ]
       }
     ]
   }

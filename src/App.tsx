@@ -13,6 +13,7 @@ import { Toaster } from './components/ui/toaster'
 import { CourseDetail } from './components/CourseDetail'
 import { ContactPage } from './pages/ContactPage'
 import { EventsPage } from './pages/EventsPage'
+import { BrochurePage } from './pages/BrochurePage'
 
 import { Gallery } from './components/Gallery'
 import { SocialSidebar } from './components/SocialSidebar'
@@ -94,6 +95,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/brochure/:courseId" element={<BrochurePage />} />
           <Route path="/course/:courseId" element={<CourseDetail />} />
         </Routes>
       </AnimatePresence>

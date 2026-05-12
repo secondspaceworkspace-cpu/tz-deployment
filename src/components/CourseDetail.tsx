@@ -1,6 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, Signal, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Clock, Signal, CheckCircle2, FileText } from 'lucide-react';
 import { courses } from '../data/courses';
 import {
   Accordion,
@@ -209,7 +209,7 @@ export function CourseDetail() {
               <img 
                 src={course.imgUrl} 
                 alt={course.title} 
-                className={['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management'].includes(course.id) ? "w-full h-full object-cover" : "w-12 h-12 md:w-16 md:h-16 object-contain"} 
+                className={['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management', 'python-django-dev', 'ai-essentials'].includes(course.id) ? "w-full h-full object-cover" : "w-12 h-12 md:w-16 md:h-16 object-contain"} 
               />
             </div>
             
@@ -242,6 +242,15 @@ export function CourseDetail() {
                 <span className="flex items-center gap-1.5 bg-muted px-4 py-2 rounded-full font-medium text-sm">
                   <Signal size={16} className="text-primary" /> {course.level}
                 </span>
+                {course.brochureUrl && (
+                  <Link 
+                    to={`/brochure/${course.id}`}
+                    className="flex items-center gap-2 bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-300 border border-primary/20 hover:border-primary shadow-lg shadow-primary/5 hover:shadow-primary/20 group hover:scale-105 active:scale-95"
+                  >
+                    <FileText size={16} className="group-hover:-translate-y-0.5 transition-transform duration-300" /> 
+                    Course Brochure
+                  </Link>
+                )}
               </div>
             </div>
           </div>

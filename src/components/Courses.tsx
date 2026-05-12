@@ -70,7 +70,7 @@ export function Courses() {
                       <img 
                         src={course.imgUrl} 
                         alt={course.title} 
-                        className={['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"} 
+                        className={['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management', 'python-django-dev', 'ai-essentials'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"} 
                       />
                     </div>
                     <h3 className="text-xl font-heading font-semibold text-foreground mb-2">{course.title}</h3>
@@ -132,7 +132,7 @@ export function Courses() {
                       <img 
                         src={course.imgUrl} 
                         alt={course.title} 
-                        className={['data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"} 
+                        className={['data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management', 'python-django-dev', 'ai-essentials'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"} 
                       />
                     </div>
                     <h3 className="text-xl font-heading font-semibold text-foreground mb-2">{course.title}</h3>
