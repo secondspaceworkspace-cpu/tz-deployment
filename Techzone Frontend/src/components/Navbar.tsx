@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { useLocation, Link } from 'react-router-dom';
+import { useEnroll } from '@/contexts/EnrollContext';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState('');
   const location = useLocation();
+  const { openModal } = useEnroll();
   const isHome = location.pathname === '/';
 
   useEffect(() => {
@@ -48,6 +50,7 @@ export function Navbar() {
   }, [isHome]);
 
   const links = [
+    { label: 'Home', href: '/', isRoute: true },
     { label: 'Courses', href: '/courses', isRoute: true },
     { label: 'Events', href: '/events', isRoute: true },
     { label: 'About', href: '/about', isRoute: true },
@@ -119,7 +122,7 @@ export function Navbar() {
 
             {/* Mobile Inline Links (About, Contact) */}
             <div className="md:hidden flex-1 flex items-center justify-center pl-12 gap-5">
-              {links.filter(l => ['About', 'Contact'].includes(l.label)).map(l => (
+              {links.filter(l => ['Home', 'About'].includes(l.label)).map(l => (
                 <NavItem 
                   key={l.href} 
                   link={l} 
@@ -134,15 +137,14 @@ export function Navbar() {
             {/* Right: CTA + Mobile Menu */}
             <div className="flex-initial flex items-center justify-end gap-2 sm:gap-4">
               <div className="hidden md:block">
-                <Link to="/contact">
-                  <Button
-                    size="sm"
-                    className="text-primary-foreground rounded-full px-6 font-semibold transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-[0_0_24px_var(--accent-cyan)]"
-                    style={{ background: 'var(--gradient-primary)' }}
-                  >
-                    Enroll Now
-                  </Button>
-                </Link>
+                <Button
+                  size="sm"
+                  className="text-primary-foreground rounded-full px-6 font-semibold transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-[0_0_24px_var(--accent-cyan)]"
+                  style={{ background: 'var(--gradient-primary)' }}
+                  onClick={() => openModal()}
+                >
+                  Enroll Now
+                </Button>
               </div>
 
               {/* Mobile hamburger only */}
@@ -174,7 +176,7 @@ export function Navbar() {
         >
           <div className="px-4 py-4 space-y-1">
             {links
-              .filter(l => ['Courses', 'Events'].includes(l.label))
+              .filter(l => ['Courses', 'Events', 'Contact'].includes(l.label))
               .map(l => (
                 <NavItem 
                   key={l.href} 
@@ -187,14 +189,16 @@ export function Navbar() {
                   isMobile
                 />
               ))}
-            <Link to="/contact" onClick={() => setOpen(false)}>
-              <Button
-                className="w-full mt-4 text-primary-foreground rounded-xl font-semibold shadow-[0_0_20px_rgba(0,210,255,0.2)]"
-                style={{ background: 'var(--gradient-primary)' }}
-              >
-                Enroll Now
-              </Button>
-            </Link>
+            <Button
+              className="w-full mt-4 text-primary-foreground rounded-xl font-semibold shadow-[0_0_20px_rgba(0,210,255,0.2)]"
+              style={{ background: 'var(--gradient-primary)' }}
+              onClick={() => {
+                setOpen(false);
+                openModal();
+              }}
+            >
+              Enroll Now
+            </Button>
           </div>
         </div>
       )}

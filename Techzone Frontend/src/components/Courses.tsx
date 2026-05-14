@@ -72,10 +72,20 @@ export function Courses() {
                 <span className="w-8 h-8 rounded-lg bg-accent-cyan/20 flex items-center justify-center">
                   <Signal size={18} className="text-accent-cyan" />
                 </span>
-                AI Engineering Programs
+                Our industry-demand course
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {courses.filter(c => ['gen-ai-engineering', 'aiml-engineering'].includes(c.id)).map((course, i) => {
+                {courses.filter(c => ['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai'].includes(c.id))
+                  .sort((a, b) => {
+                    const order = ['data-analytics-gen-ai', 'data-science-gen-ai'];
+                    const aIdx = order.indexOf(a.id);
+                    const bIdx = order.indexOf(b.id);
+                    if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+                    if (aIdx !== -1) return -1;
+                    if (bIdx !== -1) return 1;
+                    return 0;
+                  })
+                  .map((course, i) => {
                   const originalIndex = courses.findIndex(oc => oc.id === course.id);
                   return (
                     <motion.div
@@ -97,10 +107,10 @@ export function Courses() {
                       )}
                       <div className="p-6 flex flex-col flex-1">
                         <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 md:group-hover:scale-110 gentle-animation overflow-hidden shrink-0" style={{ background: courseColors[originalIndex % courseColors.length].bg }}>
-                          <img 
-                            src={course.imgUrl} 
-                            alt={course.title} 
-                            className={['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management', 'python-django-dev', 'ai-essentials'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"} 
+                          <img
+                            src={course.imgUrl}
+                            alt={course.title}
+                            className={['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management', 'python-django-dev', 'ai-essentials'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"}
                           />
                         </div>
                         <h3 className="text-xl font-heading font-semibold text-foreground mb-2">{course.title}</h3>
@@ -136,7 +146,26 @@ export function Courses() {
                 AI Integrated Courses
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {courses.filter(c => !['gen-ai-engineering', 'aiml-engineering'].includes(c.id)).map((course, i) => {
+                {courses.filter(c => !['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai'].includes(c.id))
+                  .sort((a, b) => {
+                    const order = [
+                      'data-engineering',
+                      'digital-marketing-ai',
+                      'agentic-app-dev',
+                      'cyber-security-ai',
+                      'cloud-ai',
+                      'python-django-dev',
+                      'ai-product-management',
+                      'ai-essentials'
+                    ];
+                    const aIdx = order.indexOf(a.id);
+                    const bIdx = order.indexOf(b.id);
+                    if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+                    if (aIdx !== -1) return -1;
+                    if (bIdx !== -1) return 1;
+                    return 0;
+                  })
+                  .map((course, i) => {
                   const originalIndex = courses.findIndex(oc => oc.id === course.id);
                   return (
                     <motion.div
@@ -151,7 +180,7 @@ export function Courses() {
                       onClick={() => navigate(`/course/${course.id}`)}
                     >
                       <div className="h-2 shrink-0" style={{ background: courseColors[originalIndex % courseColors.length].bg }} />
-                      
+
                       {course.badge && (
                         <div className="absolute top-4 right-4 text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-lg" style={{ background: course.badgeColor ?? '#025091' }}>
                           {course.badge}
@@ -159,10 +188,10 @@ export function Courses() {
                       )}
                       <div className="p-6 flex flex-col flex-1">
                         <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 md:group-hover:scale-110 gentle-animation overflow-hidden shrink-0" style={{ background: courseColors[originalIndex % courseColors.length].bg }}>
-                          <img 
-                            src={course.imgUrl} 
-                            alt={course.title} 
-                            className={['data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management', 'python-django-dev', 'ai-essentials'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"} 
+                          <img
+                            src={course.imgUrl}
+                            alt={course.title}
+                            className={['data-science-gen-ai', 'data-analytics-gen-ai', 'data-engineering', 'digital-marketing-ai', 'agentic-app-dev', 'cyber-security-ai', 'cloud-ai', 'ai-product-management', 'python-django-dev', 'ai-essentials'].includes(course.id) ? "w-full h-full object-cover" : "w-8 h-8 object-contain"}
                           />
                         </div>
                         <h3 className="text-xl font-heading font-semibold text-foreground mb-2">{course.title}</h3>

@@ -20,10 +20,13 @@ import {
   DrawerClose 
 } from "@/components/ui/drawer";
 import { ChevronDown, List, X } from 'lucide-react';
+import { useEnroll } from '@/contexts/EnrollContext';
+import { Button } from '@/components/ui/button';
 
 export function CourseDetail() {
   const { courseId } = useParams();
   const navigate = useNavigate();
+  const { openModal, openBrochureModal } = useEnroll();
   const [course, setCourse] = useState<Course | null>(null);
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
@@ -45,7 +48,33 @@ export function CourseDetail() {
           ...doc.data(),
           id: doc.id
         })) as Course[];
-        setCourses(fetchedCourses);
+
+        // Sort according to requested order
+        const order = [
+          'data-analytics-gen-ai',
+          'data-science-gen-ai',
+          'gen-ai-engineering',
+          'aiml-engineering',
+          'data-engineering',
+          'digital-marketing-ai',
+          'agentic-app-dev',
+          'cyber-security-ai',
+          'cloud-ai',
+          'python-django-dev',
+          'ai-product-management',
+          'ai-essentials'
+        ];
+
+        const sortedCourses = fetchedCourses.sort((a, b) => {
+          const aIdx = order.indexOf(a.id);
+          const bIdx = order.indexOf(b.id);
+          if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+          if (aIdx !== -1) return -1;
+          if (bIdx !== -1) return 1;
+          return 0;
+        });
+
+        setCourses(sortedCourses);
       } catch (error) {
         console.error("Error fetching course detail:", error);
       } finally {
@@ -270,12 +299,12 @@ export function CourseDetail() {
               </p>
               
               <div className="flex flex-wrap items-center gap-4">
-                <Link 
-                  to="/contact" 
+                <button 
+                  onClick={() => openModal(course.title)}
                   className="bg-primary text-primary-foreground px-8 py-2.5 rounded-full font-bold hover:opacity-90 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-primary/20"
                 >
                   Enroll Now
-                </Link>
+                </button>
                 <span className="flex items-center gap-1.5 bg-muted px-4 py-2 rounded-full font-medium text-sm">
                   <Clock size={16} className="text-primary" /> {course.duration}
                 </span>
@@ -283,17 +312,40 @@ export function CourseDetail() {
                   <Signal size={16} className="text-primary" /> {course.level}
                 </span>
                 {course.brochureUrl && (
-                  <Link 
-                    to={`/brochure/${course.id}`}
+                  <button 
+                    onClick={() => openBrochureModal(course.id, course.title)}
                     className="flex items-center gap-2 bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-300 border border-primary/20 hover:border-primary shadow-lg shadow-primary/5 hover:shadow-primary/20 group hover:scale-105 active:scale-95"
                   >
                     <FileText size={16} className="group-hover:-translate-y-0.5 transition-transform duration-300" /> 
                     Course Brochure
-                  </Link>
+                  </button>
                 )}
               </div>
+
             </div>
           </div>
+
+          {course.quotation && (
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="mt-4 mb-12 p-6 rounded-2xl bg-primary/5 border border-primary/10 relative group hover:border-primary/20 transition-colors"
+            >
+              <div className="absolute -top-3 left-6 px-2 bg-background text-[10px] font-bold text-primary uppercase tracking-widest">
+                Industry Insight
+              </div>
+              <p className="text-sm italic text-muted-foreground leading-relaxed mb-3">
+                {course.quotation}
+              </p>
+              {course.source && (
+                <div className="flex items-center gap-2 text-[11px] font-semibold text-primary/60">
+                  <div className="w-1 h-1 rounded-full bg-primary/40" />
+                  <span>Source: {course.source}</span>
+                </div>
+              )}
+            </motion.div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mt-16">
             <div className="lg:col-span-2">

@@ -19,7 +19,7 @@ const cardVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: i * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
   }),
 };
 
@@ -28,7 +28,7 @@ export function Gallery() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section className="py-16 md:py-24 px-4 bg-background" ref={ref}>
+    <section className="pt-8 md:pt-12 pb-16 md:pb-24 px-4 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="text-center mb-16"
@@ -36,7 +36,7 @@ export function Gallery() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-block text-sm font-semibold text-accent-cyan uppercase tracking-wider bg-accent-cyan/10 px-4 py-1 rounded-full mb-4">Academy Life</span>
+          <span className="inline-block text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4 bg-primary/10 px-6 py-1.5 rounded-full">Academy Life</span>
           <h2 className="text-[32px] sm:text-5xl font-heading font-bold mt-2 mb-4 leading-tight">
             Inside <span className="gradient-text">TechZone Academy</span>
           </h2>
@@ -54,12 +54,12 @@ export function Gallery() {
             className="glass-card rounded-2xl overflow-hidden group hover:shadow-lg transition-all duration-300 lg:col-span-1"
           >
             <div className="relative aspect-[4/5] overflow-hidden bg-black">
-              <video 
-                src="/images/TZ VIDEO.mp4" 
+              <video
+                src="/images/TZ VIDEO.mp4"
                 className="w-full h-full object-cover"
-                autoPlay 
-                muted 
-                loop 
+                autoPlay
+                muted
+                loop
                 playsInline
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
@@ -86,7 +86,7 @@ export function Gallery() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 p-6">
-                   <h3 className="font-heading font-semibold text-lg text-white leading-tight">{photo.title}</h3>
+                  <h3 className="font-heading font-semibold text-lg text-white leading-tight">{photo.title}</h3>
                 </div>
               </div>
             </motion.div>
@@ -101,12 +101,12 @@ export function Gallery() {
             className="glass-card rounded-2xl overflow-hidden group hover:shadow-lg transition-all duration-300"
           >
             <div className="relative aspect-[4/5] overflow-hidden bg-black">
-              <video 
-                src="/images/Counselling.mp4" 
+              <video
+                src="/images/Counselling.mp4"
                 className="w-full h-full object-cover"
-                autoPlay 
-                muted 
-                loop 
+                autoPlay
+                muted
+                loop
                 playsInline
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
@@ -120,4 +120,3 @@ export function Gallery() {
     </section>
   );
 }
-

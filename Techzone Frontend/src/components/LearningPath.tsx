@@ -15,7 +15,7 @@ export function LearningPath() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="learning-path" className="py-16 md:py-24 px-4 bg-background" ref={ref}>
+    <section id="learning-path" className="pt-16 md:pt-24 pb-4 md:pb-8 px-4 bg-background" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div
           className="text-center mb-16"

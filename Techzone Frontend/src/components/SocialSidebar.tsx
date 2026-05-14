@@ -88,17 +88,17 @@ export function SocialSidebar() {
       </div>
 
       {/* Mobile Floating Sidebar */}
-      <div className="fixed right-1.5 bottom-8 z-[60] md:hidden flex flex-col gap-2">
+      <div className="fixed right-4 bottom-6 z-[70] md:hidden flex flex-col gap-2">
         {socials.map((social) => (
           <a
             key={social.id}
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-white active:scale-95 opacity-70 active:opacity-100 transition-all shadow-xl overflow-hidden relative border border-white/10"
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-white active:scale-95 opacity-80 active:opacity-100 transition-all shadow-2xl overflow-hidden relative border border-white/20 backdrop-blur-sm"
             style={{ background: social.color }}
           >
-            <social.icon size={18} className="relative z-10" />
+            <social.icon size={20} className="relative z-10" />
           </a>
         ))}
       </div>

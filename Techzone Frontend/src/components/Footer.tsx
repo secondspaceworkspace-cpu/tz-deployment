@@ -25,10 +25,10 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="py-12 sm:py-16 px-6 sm:px-8 bg-foreground !text-white" style={{ color: 'white' }}>
+    <footer className="py-8 sm:py-10 px-6 sm:px-8 bg-foreground !text-white" style={{ color: 'white' }}>
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 mb-12">
-          <div className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-4 mb-6">
+          <div className="space-y-2">
               <Link 
                 to="/" 
                 onClick={() => {
@@ -45,12 +45,12 @@ export function Footer() {
                 />
                 <span className="font-heading font-bold text-xl !text-white group-hover:!text-white/80 transition-colors" style={{ color: 'white' }}>TechZone Academy</span>
               </Link>
-            <p className="text-sm !text-white/80 leading-relaxed" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>Empowering careers in AI, Data Science, and Digital Marketing since 2004.</p>
+            <p className="text-sm !text-white/80 leading-relaxed" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>Empowering careers in Data Analytics, Data Science and Digital Marketing since 2004.</p>
           </div>
 
           <div>
-            <h4 className="font-heading font-semibold mb-4 !text-white" style={{ color: 'white' }}>Courses</h4>
-            <ul className="space-y-2 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
+            <h4 className="font-heading font-semibold mb-2 !text-white" style={{ color: 'white' }}>Courses</h4>
+            <ul className="space-y-1 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
               {courses
                 .filter(course => ['gen-ai-engineering', 'aiml-engineering'].includes(course.id))
                 .map((course) => (
@@ -77,42 +77,60 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-heading font-semibold mb-4 !text-white" style={{ color: 'white' }}>Company</h4>
-            <ul className="space-y-2 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
+            <h4 className="font-heading font-semibold mb-2 !text-white" style={{ color: 'white' }}>Company</h4>
+            <ul className="space-y-1 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                <li><Link to="/about" className="footer-link hover:!text-white gentle-animation !text-white" style={{ color: 'white' }}>About Us</Link></li>
+              <li><a href="/#faq" className="footer-link hover:!text-white gentle-animation !text-white" style={{ color: 'white' }}>FAQ</a></li>
               <li><a href="/#testimonials" className="footer-link hover:!text-white gentle-animation !text-white" style={{ color: 'white' }}>Student Reviews</a></li>
               <li><Link to="/contact" className="footer-link hover:!text-white gentle-animation !text-white" style={{ color: 'white' }}>Contact</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-heading font-semibold mb-4 !text-white" style={{ color: 'white' }}>Contact</h4>
-            <ul className="space-y-2 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
-              <li>
-                <a href="tel:+916304872757" className="hover:!text-white transition-colors !text-white" style={{ color: 'white' }}>
-                  +91 6304872757
-                </a>
-              </li>
-              <li>
+            <h4 className="font-heading font-semibold mb-2 !text-white" style={{ color: 'white' }}>Contact</h4>
+            <div className="space-y-3">
+              <div className="mb-2">
                 <a 
                   href="https://mail.google.com/mail/?view=cm&to=tzacademy.official@gmail.com" 
                   target="_blank" 
-                  rel="noopener noreferrer"                   className="hover:!text-white transition-colors !text-white"
+                  rel="noopener noreferrer"
+                  className="text-sm hover:!text-white transition-colors !text-white opacity-80"
                   style={{ color: 'white' }}
                 >
                   tzacademy.official@gmail.com
                 </a>
-              </li>
-              <li>
-                <a 
-                  href="https://www.google.com/maps/place/Techzone+Software+Academy/@17.4033926,78.4416654,15z/data=!3m1!4b1!4m6!3m5!1s0x3bcb97427703ffff:0xfc7548a48224fad0!8m2!3d17.4033934!4d78.4601195!16s%2Fg%2F11tsf90l6d?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D"                   target="_blank" 
-                  rel="noopener noreferrer"
-                  className="hover:!text-accent-cyan hover:underline transition-all duration-300 !text-white/70"
-                >
-                  Synosoft building Second Floor, Chicha's Restaurant Lane, P & T Officers Colony, Veer Nagar, Lakdikapul, Hyderabad, Telangana 500004
-                </a>
-              </li>
-            </ul>
+              </div>
+
+              {/* Lakdikapul */}
+              <div className="space-y-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white">Lakdikapul (Main Campus)</p>
+                <ul className="space-y-1 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
+                  <li>
+                    <a href="tel:+916304872757" className="hover:!text-white transition-colors !text-white" style={{ color: 'white' }}>
+                      +91 6304872757
+                    </a>
+                  </li>
+                  <li className="text-[12px] leading-relaxed">
+                    Synosoft building 2nd Floor, Chicha's Lane, Lakdikapul, Hyd-004
+                  </li>
+                </ul>
+              </div>
+
+              {/* Himayat Nagar */}
+              <div className="space-y-1 border-t border-white/5 pt-3">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white">Himayat Nagar (Branch)</p>
+                <ul className="space-y-1 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
+                  <li>
+                    <a href="tel:+919246876444" className="hover:!text-white transition-colors !text-white" style={{ color: 'white' }}>
+                      +91 92468 76444
+                    </a>
+                  </li>
+                  <li className="text-[12px] leading-relaxed">
+                    Skill Spectrum, Badam Galli, Himayat Nagar, Hyd-029
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 

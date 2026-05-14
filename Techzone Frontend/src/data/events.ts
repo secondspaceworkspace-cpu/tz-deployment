@@ -23,6 +23,19 @@ export interface TechEvent {
 export const events: TechEvent[] = [
   // ── UPCOMING ──────────────────────────────────────────────────────────────
   {
+    id: 'demo-class-may-2026',
+    title: 'Demo Class: Data Science, Analytics & AIML with Gen AI',
+    description:
+      'Join our comprehensive demo class covering Data Science, Data Analytics, and AI/ML — all powered by Generative AI. Experience our industry-standard curriculum and learn about live projects and internship opportunities.',
+    date: '2026-05-16',
+    time: '4:00 PM IST',
+    location: 'Lakdikapul, Hyderabad (Beside Chicha\'s Restaurant)',
+    image: '/images/Demo class update.jpeg',
+    type: 'upcoming',
+    registrationLink: '/contact',
+    featured: true,
+  },
+  {
     id: 'ai-summit-2026',
     title: 'AI Summit 2026 — Future of Generative AI',
     description:
@@ -33,7 +46,6 @@ export const events: TechEvent[] = [
     image: '',
     type: 'upcoming',
     registrationLink: '/contact',
-    featured: true,
   },
   {
     id: 'data-science-bootcamp-2026',

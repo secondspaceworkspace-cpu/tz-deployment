@@ -1,11 +1,14 @@
 import { useState } from 'react';
-import { Send, Phone, Mail, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
+import { Send, Phone, Mail, MapPin, MessageCircle, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 export function Contact() {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: '', phone: '', email: '', course: '', time: 'Anytime' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const courses = [
     'Data Science with Generative AI',
@@ -16,7 +19,7 @@ export function Contact() {
     'Digital Marketing with AI',
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.course || !form.time) {
       toast({ title: 'Please fill all required fields', variant: 'destructive' });
@@ -31,26 +34,38 @@ export function Contact() {
       return;
     }
     
-    // Show user success feedback
-    toast({ title: '🎉 Thank you!', description: 'Our counselor will contact you within 24 hours.' });
+    setIsSubmitting(true);
 
-    // Prepare message for Academy WhatsApp
-    const message = `📋 New Callback Request
+    try {
+      // 1. Save to Firestore 'leads' collection
+      await addDoc(collection(db, "leads"), {
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        course: form.course,
+        preferredTime: form.time,
+        status: 'new', // Default status for admin dashboard
+        createdAt: serverTimestamp()
+      });
 
-👤 Name: ${form.name.trim()}
-📞 Phone: ${form.phone.trim()}
-📧 Email: ${form.email.trim()}
-📚 Course Interest: ${form.course}
-🕐 Preferred Time: ${form.time}
+      // 2. Show user success feedback
+      toast({ 
+        title: '🎉 Request Submitted Successfully!', 
+        description: 'Thank you for your interest! Our career counselor will get back to you within 24 hours to discuss your personalized learning plan.' 
+      });
 
-Please call this student back at the earliest.`;
-
-    const whatsappUrl = `https://wa.me/916304872757?text=${encodeURIComponent(message)}`;
-    
-    // Open WhatsApp automatically in a new tab
-    window.open(whatsappUrl, '_blank');
-
-    setForm({ name: '', phone: '', email: '', course: '', time: 'Anytime' });
+      // 3. Reset form
+      setForm({ name: '', phone: '', email: '', course: '', time: 'Anytime' });
+    } catch (error) {
+      console.error("Error saving lead:", error);
+      toast({ 
+        title: 'Something went wrong', 
+        description: 'Failed to save your request. Please try again or chat on WhatsApp directly.',
+        variant: 'destructive' 
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const whatsappMsg = encodeURIComponent('Hi, I want to know more about your courses at TechZone Academy.');
@@ -132,10 +147,16 @@ Please call this student back at the earliest.`;
               </div>
               <Button 
                 type="submit" 
-                className="w-full text-primary-foreground py-6 text-base gap-2 rounded-xl font-semibold mt-2 hover:shadow-[0_0_20px_rgba(0,210,255,0.4)] hover:-translate-y-1 transition-all duration-300 active:scale-95" 
+                disabled={isSubmitting}
+                className="w-full text-primary-foreground py-6 text-base gap-2 rounded-xl font-semibold mt-2 hover:shadow-[0_0_20px_rgba(0,210,255,0.4)] hover:-translate-y-1 transition-all duration-300 active:scale-95 disabled:opacity-70" 
                 style={{ background: 'var(--gradient-primary)' }}
               >
-                <Send size={18} /> Get Free Counseling
+                {isSubmitting ? (
+                  <Loader2 size={18} className="animate-spin" />
+                ) : (
+                  <Send size={18} />
+                )}
+                {isSubmitting ? 'Sending Request...' : 'Get Free Counseling'}
               </Button>
             </form>
           </div>

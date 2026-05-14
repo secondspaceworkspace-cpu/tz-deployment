@@ -32,6 +32,8 @@ export interface Course {
   modules: CourseModule[];
   partnerBadge?: boolean;
   brochureUrl?: string;
+  quotation?: string;
+  source?: string;
 }
 
 export const courses: Course[] = [

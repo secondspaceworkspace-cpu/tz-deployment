@@ -1,34 +1,14 @@
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { Star, Quote } from 'lucide-react';
+import { Star, Quote, Loader2 } from 'lucide-react';
+import { db } from '@/lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 
-const googleReviews = [
-  {
-    name: "Hamza Baig",
-    text: "I joined TechZone Software Academy and Research Center where I learned a lot about software development, data engineering, and industry-relevant tools. The trainers were very supportive and explained every concept in a simple and practical way, which helped me build strong technical skills. After completing my course, the academy itself offered me an internship. During the internship, I got hands-on experience by working on real projects, which boosted my confidence and industry knowledge. The best part is that after the internship, TechZone Software Academy and Research Center hired me as part of their own team. I feel proud to be associated with this academy, and I highly recommend it to anyone who wants to build a successful career in the IT field.",
-    url: "https://share.google/47kPONmHkDzUCoRz3"
-  },
-  {
-    name: "Sidrah Midhath",
-    text: "Had an amazing experience with Techzone! The seminars were really informative and adaptive. Being from a non-tech background I never knew the potential of AI which I now know after these classes! So, Thankyou Techzone for this opportunity😃",
-    url: "https://share.google/iMWZ4CFJ41LWiKkoX"
-  },
-  {
-    name: "Sayeed Ahmed Khan",
-    text: "This institute was referred by my friends circle, my view on this institute since day one has been excellent. The technical assistance by the faculty and staff is always available. Whatever trouble you have regarding concepts or whether doubts there is always help for you. The instructors make sure you understand the concepts thoroughly by providing assignments. I will let you know the outcome of my course here in TechZone Academy, Once my course is completed.",
-    url: "https://share.google/CsULN44lo2b8Etjhq"
-  },
-  {
-    name: "Mohamed Moawia",
-    text: "I would definitely recommend Tech Zone Academy to anyone who wants to improve their skills in technology and data.",
-    url: "https://share.google/5In6ZXwckvfUx3ma4"
-  },
-  {
-    name: "Samreen Begum",
-    text: "I would firstly,like to thank Hakeem sir, director of techzone for organizing this workshop. Secondly, I would like to thank Mr Adnan sir for introducing us to the feild of AI. This workshop sessions were very useful for us and I would like to continue to build my career in this field just because of Adnan sir's explaination.",
-    url: "https://share.google/OeEgqpD5rK36VCpnk"
-  }
-];
+interface Testimonial {
+  name: string;
+  text: string;
+  url: string;
+}
 
 function GoogleLogo({ className = '' }: { className?: string }) {
   return (
@@ -46,19 +26,38 @@ export function Testimonials() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (isPaused) return;
+    async function fetchTestimonials() {
+      try {
+        const querySnapshot = await getDocs(collection(db, "testimonials"));
+        const fetchedTestimonials = querySnapshot.docs.map(doc => doc.data()) as Testimonial[];
+        setTestimonials(fetchedTestimonials);
+      } catch (error) {
+        console.error("Error fetching testimonials:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchTestimonials();
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || testimonials.length === 0) return;
 
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % googleReviews.length);
-    }, 3000);
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    }, 4000);
 
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, testimonials.length]);
 
   const handleCardClick = () => {
-    window.open(googleReviews[currentIndex].url, '_blank', 'noopener,noreferrer');
+    if (testimonials[currentIndex]) {
+      window.open(testimonials[currentIndex].url, '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -79,79 +78,90 @@ export function Testimonials() {
           </h2>
         </motion.div>
 
-        <div
-          className="relative max-w-4xl mx-auto min-h-[350px] flex items-center justify-center"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, x: 50, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -50, scale: 0.95 }}
-              whileHover={{
-                y: -12,
-                boxShadow: "0 25px 60px rgba(0,210,255,0.15)",
-                transition: { duration: 0.3, ease: "easeOut" }
-              }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              onClick={handleCardClick}
-              className="bg-background/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl border border-blue-500/10 relative cursor-pointer w-full overflow-hidden"
-              title="Click to view on Google Reviews"
-            >
-              <Quote 
-                strokeWidth={1}
-                className="absolute -top-4 -left-4 md:-top-10 md:-left-10 text-primary opacity-[0.03] w-24 h-24 sm:w-32 sm:h-32 md:w-64 md:h-64 -z-10 rotate-12 pointer-events-none select-none" 
-              />
+        {loading ? (
+          <div className="flex flex-col items-center justify-center py-20 gap-4">
+            <Loader2 className="w-12 h-12 text-primary animate-spin" />
+            <p className="text-muted-foreground animate-pulse font-medium">Loading reviews...</p>
+          </div>
+        ) : testimonials.length === 0 ? (
+          <div className="text-center py-12 bg-background/50 rounded-3xl border border-dashed border-primary/20 max-w-lg mx-auto">
+            <p className="text-muted-foreground">No reviews available.</p>
+          </div>
+        ) : (
+          <div
+            className="relative max-w-4xl mx-auto min-h-[350px] flex items-center justify-center"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentIndex}
+                initial={{ opacity: 0, x: 50, scale: 0.95 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -50, scale: 0.95 }}
+                whileHover={{
+                  y: -12,
+                  boxShadow: "0 25px 60px rgba(0,210,255,0.15)",
+                  transition: { duration: 0.3, ease: "easeOut" }
+                }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+                onClick={handleCardClick}
+                className="bg-background/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl border border-blue-500/10 relative cursor-pointer w-full overflow-hidden"
+                title="Click to view on Google Reviews"
+              >
+                <Quote 
+                  strokeWidth={1}
+                  className="absolute -top-4 -left-4 md:-top-10 md:-left-10 text-primary opacity-[0.03] w-24 h-24 sm:w-32 sm:h-32 md:w-64 md:h-64 -z-10 rotate-12 pointer-events-none select-none" 
+                />
 
-              <div className="flex flex-col items-center text-center relative z-10">
-                <div className="flex items-center gap-1 mb-4 sm:mb-6">
-                  {[...Array(5)].map((_, j) => (
-                    <Star key={j} size={16} className="text-amber-400 fill-current sm:size-[20px]" />
-                  ))}
-                </div>
-
-                <p className="text-sm sm:text-base md:text-xl text-foreground/90 italic mb-6 sm:mb-8 leading-relaxed font-medium">
-                  "{googleReviews[currentIndex].text}"
-                </p>
-
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg sm:text-xl uppercase">
-                    {googleReviews[currentIndex].name.charAt(0)}
+                <div className="flex flex-col items-center text-center relative z-10">
+                  <div className="flex items-center gap-1 mb-4 sm:mb-6">
+                    {[...Array(5)].map((_, j) => (
+                      <Star key={j} size={16} className="text-amber-400 fill-current sm:size-[20px]" />
+                    ))}
                   </div>
-                  <div className="text-left">
-                    <h4 className="font-bold text-foreground text-sm sm:text-lg">{googleReviews[currentIndex].name}</h4>
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground font-medium uppercase tracking-wider">
-                      <GoogleLogo className="w-3 h-3" />
-                      Verified Reviewer · <span className="text-blue-500 normal-case">View on Google</span>
+
+                  <p className="text-sm sm:text-base md:text-xl text-foreground/90 italic mb-6 sm:mb-8 leading-relaxed font-medium">
+                    "{testimonials[currentIndex].text}"
+                  </p>
+
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg sm:text-xl uppercase">
+                      {testimonials[currentIndex].name.charAt(0)}
+                    </div>
+                    <div className="text-left">
+                      <h4 className="font-bold text-foreground text-sm sm:text-lg">{testimonials[currentIndex].name}</h4>
+                      <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground font-medium uppercase tracking-wider">
+                        <GoogleLogo className="w-3 h-3" />
+                        Verified Reviewer · <span className="text-blue-500 normal-case">View on Google</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
 
-          {/* Minimal Navigation Indicator */}
-          <div className="absolute -bottom-10 left-0 right-0 flex justify-center items-center gap-3">
-            {googleReviews.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrentIndex(i)}
-                className="group relative flex items-center justify-center p-2"
-                aria-label={`Go to review ${i + 1}`}
-              >
-                <div 
-                  className={`h-[3px] rounded-full transition-all duration-500 ease-[0.22,1,0.36,1] ${
-                    i === currentIndex 
-                      ? 'w-10 bg-primary shadow-[0_0_8px_rgba(0,210,255,0.4)]' 
-                      : 'w-2 bg-primary/20 group-hover:bg-primary/40'
-                  }`} 
-                />
-              </button>
-            ))}
+            {/* Minimal Navigation Indicator */}
+            <div className="absolute -bottom-10 left-0 right-0 flex justify-center items-center gap-3">
+              {testimonials.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentIndex(i)}
+                  className="group relative flex items-center justify-center p-2"
+                  aria-label={`Go to review ${i + 1}`}
+                >
+                  <div 
+                    className={`h-[3px] rounded-full transition-all duration-500 ease-[0.22,1,0.36,1] ${
+                      i === currentIndex 
+                        ? 'w-10 bg-primary shadow-[0_0_8px_rgba(0,210,255,0.4)]' 
+                        : 'w-2 bg-primary/20 group-hover:bg-primary/40'
+                    }`} 
+                  />
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
