@@ -1,5 +1,5 @@
 name: Deploy to Firebase Hosting on merge
-on:
+'on':
   push:
     branches:
       - main
@@ -8,9 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Dependencies
+      - name: Install dependencies
         run: cd "Techzone Frontend" && npm install
-      - name: Build Frontend
+      - name: Build
         run: cd "Techzone Frontend" && npm run build
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
