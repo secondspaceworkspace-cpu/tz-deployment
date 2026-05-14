@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "public": "Techzone Frontend/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "Techzone Backend/firestore.rules",
+    "indexes": "Techzone Backend/firestore.indexes.json"
+  }
+}
