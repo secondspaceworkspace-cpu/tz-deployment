@@ -353,8 +353,8 @@ export function CourseDetail() {
                 Course Curriculum
               </h2>
               
-              <Accordion type="multiple" className="w-full space-y-4" defaultValue={[course.modules[0]?.title]}>
-                {course.modules.map((module, idx) => (
+              <Accordion type="multiple" className="w-full space-y-4" defaultValue={[(course.modules || [])[0]?.title]}>
+                {(course.modules || []).map((module, idx) => (
                   <AccordionItem
                     key={idx}
                     value={`module-${idx}`}
@@ -374,7 +374,7 @@ export function CourseDetail() {
                     <AccordionContent className="px-4 pb-4">
                       <div className="pt-2 border-t border-primary/10 mt-2">
                         <ul className="space-y-3 mt-4">
-                          {module.topics.map((topic, tIdx) => (
+                          {(module.topics || []).map((topic, tIdx) => (
                             <li key={tIdx} className="flex items-start gap-3 text-muted-foreground hover:text-foreground transition-colors duration-200">
                               <CheckCircle2 size={18} className="text-primary shrink-0 mt-0.5" />
                               <span className="text-sm md:text-base leading-relaxed">{topic}</span>
@@ -395,7 +395,7 @@ export function CourseDetail() {
                   <h3 className="text-xl font-bold">What you'll learn</h3>
                 </div>
                 <ul className="space-y-5">
-                  {course.syllabus.map((item, idx) => (
+                  {(course.syllabus || []).map((item, idx) => (
                     <li key={idx} className="flex items-start gap-4 group">
                       <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 font-bold text-sm group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         {idx + 1}

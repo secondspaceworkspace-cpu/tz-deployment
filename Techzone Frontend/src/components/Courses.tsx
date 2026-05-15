@@ -116,7 +116,7 @@ export function Courses() {
                         <h3 className="text-xl font-heading font-semibold text-foreground mb-2">{course.title}</h3>
                         <p className="text-muted-foreground text-sm mb-4 leading-relaxed flex-1">{course.desc}</p>
                         <div className="flex flex-wrap gap-1.5 mb-4 overflow-hidden max-h-40 md:max-h-0 md:group-hover:max-h-24 transition-all duration-500 shrink-0">
-                          {course.syllabus.map((s, j) => (
+                          {(course.syllabus || []).map((s, j) => (
                             <span key={j} className="text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium">{s}</span>
                           ))}
                         </div>
@@ -197,7 +197,7 @@ export function Courses() {
                         <h3 className="text-xl font-heading font-semibold text-foreground mb-2">{course.title}</h3>
                         <p className="text-muted-foreground text-sm mb-4 leading-relaxed flex-1">{course.desc}</p>
                         <div className="flex flex-wrap gap-1.5 mb-4 overflow-hidden max-h-40 md:max-h-0 md:group-hover:max-h-24 transition-all duration-500 shrink-0">
-                          {course.syllabus.map((s, j) => (
+                          {(course.syllabus || []).map((s, j) => (
                             <span key={j} className="text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium">{s}</span>
                           ))}
                         </div>
