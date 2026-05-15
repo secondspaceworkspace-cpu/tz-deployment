@@ -91,9 +91,7 @@ export function Footer() {
             <div className="space-y-3">
               <div className="mb-2">
                 <a 
-                  href="https://mail.google.com/mail/?view=cm&to=tzacademy.official@gmail.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
+                  href="mailto:tzacademy.official@gmail.com" 
                   className="text-sm hover:!text-white transition-colors !text-white opacity-80"
                   style={{ color: 'white' }}
                 >

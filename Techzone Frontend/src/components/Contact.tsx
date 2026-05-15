@@ -176,16 +176,14 @@ export function Contact() {
               </div>
             </a>
             <a 
-              href="https://mail.google.com/mail/?view=cm&to=tzacademy.official@gmail.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+              href="mailto:tzacademy.official@gmail.com" 
               className="glass-card rounded-2xl p-5 flex items-start gap-4 hover:border-primary/30 transition-all group"
             >
               <img src="/assets/contact-icons/mail.png" alt="Email" className="w-10 h-10 object-contain shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
               <div>
                 <h3 className="font-heading font-semibold text-foreground mb-0.5">Email Us</h3>
                 <p className="text-muted-foreground text-sm">tzacademy.official@gmail.com</p>
-                <p className="text-primary text-xs font-semibold mt-1 flex items-center gap-1">Open Gmail <ArrowRight size={12} /></p>
+                <p className="text-primary text-xs font-semibold mt-1 flex items-center gap-1">Send an email <ArrowRight size={12} /></p>
               </div>
             </a>
             <a href="/#our-branches" className="glass-card rounded-2xl p-5 flex items-start gap-4 hover:border-primary/30 transition-all group">
