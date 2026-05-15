@@ -37,8 +37,8 @@ export function Contact() {
     setIsSubmitting(true);
 
     try {
-      // 1. Save to Firestore 'leads' collection
-      await addDoc(collection(db, "leads"), {
+      // 1. Save to Firestore 'callback_requests' collection
+      await addDoc(collection(db, "callback_requests"), {
         name: form.name.trim(),
         phone: form.phone.trim(),
         email: form.email.trim(),

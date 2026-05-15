@@ -23,6 +23,11 @@ service cloud.firestore {
       allow create: if true;
       allow read, update, delete: if request.auth != null;
     }
+
+    match /callback_requests/{requestId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
     
     // Default rules for content collections (Courses, Events, etc)
     match /{document=**} {
