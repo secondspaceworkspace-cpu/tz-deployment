@@ -17,6 +17,7 @@ const cardVariants: Variants = {
 };
 
 export function Courses() {
+  const demandCourseIds = ['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai'];
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const navigate = useNavigate();
@@ -75,7 +76,7 @@ export function Courses() {
                 Our industry-demand course
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {courses.filter(c => ['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai'].includes(c.id))
+                {courses.filter(c => (c.category || (demandCourseIds.includes(c.id) ? 'demand' : 'ai-integrated')) === 'demand')
                   .sort((a, b) => {
                     const order = ['data-analytics-gen-ai', 'data-science-gen-ai'];
                     const aIdx = order.indexOf(a.id);
@@ -146,7 +147,7 @@ export function Courses() {
                 AI Integrated Courses
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {courses.filter(c => !['gen-ai-engineering', 'aiml-engineering', 'data-science-gen-ai', 'data-analytics-gen-ai'].includes(c.id))
+                {courses.filter(c => (c.category || (demandCourseIds.includes(c.id) ? 'demand' : 'ai-integrated')) === 'ai-integrated')
                   .sort((a, b) => {
                     const order = [
                       'data-engineering',

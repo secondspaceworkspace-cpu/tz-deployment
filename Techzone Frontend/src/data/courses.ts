@@ -34,6 +34,7 @@ export interface Course {
   brochureUrl?: string;
   quotation?: string;
   source?: string;
+  category?: string;
 }
 
 export const courses: Course[] = [
