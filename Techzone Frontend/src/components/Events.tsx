@@ -100,7 +100,7 @@ export function Events() {
   const upcoming = events.filter(e => e.type === 'upcoming' && !isEventExpired(e)).sort(
     (a, b) => parseEventDate(a.date).getTime() - parseEventDate(b.date).getTime()
   );
-  const past = events.filter(e => e.type === 'past' || (e.type === 'upcoming' && isEventExpired(e))).sort(
+  const past = events.filter(e => e.type === 'past').sort(
     (a, b) => parseEventDate(b.date).getTime() - parseEventDate(a.date).getTime()
   );
 

@@ -26,7 +26,7 @@ export function Hero() {
   const [upcomingEvents, setUpcomingEvents] = useState<TechEvent[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
@@ -44,6 +44,11 @@ export function Hero() {
           .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
         
         setUpcomingEvents(upcoming);
+        
+        // Open sidebar on desktop only if there are upcoming events
+        if (upcoming.length > 0 && window.innerWidth >= 768) {
+          setIsSidebarOpen(true);
+        }
       } catch (error) {
         console.error("Error fetching hero events:", error);
       } finally {
@@ -64,10 +69,7 @@ export function Hero() {
       });
     }, 60000);
 
-    // On mobile, keep sidebar closed by default to avoid overlapping text
-    if (window.innerWidth < 768) {
-      setIsSidebarOpen(false);
-    }
+    // (Removed default mobile check as it now starts closed and only opens on desktop conditionally)
 
     return () => clearInterval(expiryInterval);
   }, []);
@@ -117,7 +119,7 @@ export function Hero() {
 
       {/* Mobile Overlay Backdrop */}
       <AnimatePresence>
-        {isSidebarOpen && currentEvent && (
+        {isSidebarOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -129,29 +131,29 @@ export function Hero() {
       </AnimatePresence>
 
       {/* Fixed Left Event Sidebar */}
-      <AnimatePresence mode="wait">
-        {currentEvent && (
-          <div className="fixed left-0 top-[65%] -translate-y-1/2 z-[100] pointer-events-none">
-            {isSidebarOpen ? (
-              <motion.div
-                key="sidebar-panel"
-                initial={{ x: '-110%', opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: '-110%', opacity: 0 }}
-                transition={{ ease: "easeInOut", duration: 0.4 }}
-                className="pointer-events-auto"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-              >
-                <div className="relative group max-w-[280px] sm:max-w-[320px]">
-                  <div 
-                    onClick={() => setIsSidebarOpen(false)}
-                    className="absolute -top-2 -right-2 w-8 h-8 bg-black/20 backdrop-blur-md hover:bg-black/40 text-white rounded-full flex items-center justify-center cursor-pointer shadow-xl z-[110] transition-all duration-200 hover:scale-110 border-2 border-white/50"
-                  >
-                    <X size={16} strokeWidth={3} />
-                  </div>
+      <div className="fixed left-0 top-[65%] -translate-y-1/2 z-[100] pointer-events-none">
+        <AnimatePresence mode="wait">
+          {isSidebarOpen ? (
+            <motion.div
+              key="sidebar-panel"
+              initial={{ x: '-110%', opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: '-110%', opacity: 0 }}
+              transition={{ ease: "easeInOut", duration: 0.4 }}
+              className="pointer-events-auto"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
+              <div className="relative group max-w-[280px] sm:max-w-[320px]">
+                <div 
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="absolute -top-2 -right-2 w-8 h-8 bg-black/20 backdrop-blur-md hover:bg-black/40 text-white rounded-full flex items-center justify-center cursor-pointer shadow-xl z-[110] transition-all duration-200 hover:scale-110 border-2 border-white/50"
+                >
+                  <X size={16} strokeWidth={3} />
+                </div>
 
-                  <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait">
+                  {currentEvent ? (
                     <motion.div
                       key={currentEvent.id}
                       initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -166,41 +168,55 @@ export function Hero() {
                         isCompact={true}
                       />
                     </motion.div>
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.button
-                key="sidebar-tab"
-                initial={{ x: '-100%', opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: '-100%', opacity: 0 }}
-                whileHover={{ x: 4 }}
-                onClick={() => setIsSidebarOpen(true)}
-                className="pointer-events-auto group flex items-center"
+                  ) : (
+                    <motion.div
+                      key="no-event"
+                      initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 1.05, y: -10 }}
+                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                      className="bg-[#001f3f]/95 backdrop-blur-xl border border-white/20 p-6 rounded-[2rem] text-center shadow-2xl relative overflow-hidden flex flex-col items-center justify-center min-h-[250px] w-[280px] sm:w-[320px]"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
+                      <Calendar size={40} className="text-white/40 mb-4" />
+                      <h3 className="text-xl font-bold text-white mb-2">No Upcoming Events</h3>
+                      <p className="text-white/70 text-sm">Stay tuned for future updates and announcements.</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.button
+              key="sidebar-tab"
+              initial={{ x: '-100%', opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: '-100%', opacity: 0 }}
+              whileHover={{ x: 4 }}
+              onClick={() => setIsSidebarOpen(true)}
+              className="pointer-events-auto group flex items-center"
+            >
+              <div 
+                className="w-12 h-28 rounded-r-[2rem] flex flex-col items-center justify-center text-white shadow-[10px_0_30px_rgba(0,0,0,0.3)] transition-all duration-500 border border-white/20 border-l-0 bg-gradient-to-b from-primary/95 to-accent-blue/95 backdrop-blur-xl relative overflow-hidden group-hover:shadow-[15px_0_40px_rgba(0,210,255,0.3)]"
               >
-                <div 
-                  className="w-12 h-28 rounded-r-[2rem] flex flex-col items-center justify-center text-white shadow-[10px_0_30px_rgba(0,0,0,0.3)] transition-all duration-500 border border-white/20 border-l-0 bg-gradient-to-b from-primary/95 to-accent-blue/95 backdrop-blur-xl relative overflow-hidden group-hover:shadow-[15px_0_40px_rgba(0,210,255,0.3)]"
+                {/* Subtle animated pulse/glow */}
+                <div className="absolute inset-0 bg-accent-cyan/10 animate-pulse" />
+                
+                <motion.div
+                  animate={{ y: [0, -2, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  {/* Subtle animated pulse/glow */}
-                  <div className="absolute inset-0 bg-accent-cyan/10 animate-pulse" />
-                  
-                  <motion.div
-                    animate={{ y: [0, -2, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <Calendar size={24} className="mb-3 text-accent-yellow drop-shadow-[0_0_8px_rgba(255,215,0,0.5)]" />
-                  </motion.div>
-                  
-                  <span className="[writing-mode:vertical-lr] text-[11px] font-black uppercase tracking-[0.3em] rotate-180 mb-2">
-                    Events
-                  </span>
-                </div>
-              </motion.button>
-            )}
-          </div>
-        )}
-      </AnimatePresence>
+                  <Calendar size={24} className="mb-3 text-accent-yellow drop-shadow-[0_0_8px_rgba(255,215,0,0.5)]" />
+                </motion.div>
+                
+                <span className="[writing-mode:vertical-lr] text-[11px] font-black uppercase tracking-[0.3em] rotate-180 mb-2">
+                  Events
+                </span>
+              </div>
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
 
       <div className={`relative z-10 max-w-7xl mx-auto px-4 w-full transition-all duration-500 ${isSidebarOpen ? 'xl:pl-80 lg:pl-64' : ''}`}>
         <div className="flex flex-col items-center text-center space-y-12 max-w-3xl mx-auto">
