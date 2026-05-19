@@ -97,12 +97,26 @@ export function Events() {
     return () => clearInterval(interval);
   }, []);
 
-  const upcoming = events.filter(e => e.type === 'upcoming' && !isEventExpired(e)).sort(
-    (a, b) => parseEventDate(a.date).getTime() - parseEventDate(b.date).getTime()
-  );
-  const past = events.filter(e => e.type === 'past').sort(
-    (a, b) => parseEventDate(b.date).getTime() - parseEventDate(a.date).getTime()
-  );
+  const upcoming = events.filter(e => e.type === 'upcoming' && !isEventExpired(e)).sort((a, b) => {
+    const timeA = parseEventDate(a.date).getTime();
+    const timeB = parseEventDate(b.date).getTime();
+    const isNanA = isNaN(timeA);
+    const isNanB = isNaN(timeB);
+    if (isNanA && isNanB) return 0;
+    if (isNanA) return 1;
+    if (isNanB) return -1;
+    return timeA - timeB;
+  });
+  const past = events.filter(e => e.type === 'past').sort((a, b) => {
+    const timeA = parseEventDate(a.date).getTime();
+    const timeB = parseEventDate(b.date).getTime();
+    const isNanA = isNaN(timeA);
+    const isNanB = isNaN(timeB);
+    if (isNanA && isNanB) return 0;
+    if (isNanA) return 1;
+    if (isNanB) return -1;
+    return timeB - timeA;
+  });
 
   const featured = upcoming.find(e => e.featured && e.title) ?? upcoming.find(e => e.title);
   const gridEvents = activeTab === 'upcoming'

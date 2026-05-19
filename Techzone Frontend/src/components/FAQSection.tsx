@@ -18,13 +18,26 @@ export function FAQSection() {
   useEffect(() => {
     async function fetchFaqs() {
       try {
-        const q = query(collection(db, "faqs"), orderBy("id", "asc"));
+        const q = query(collection(db, "faqs"));
         const querySnapshot = await getDocs(q);
-        const fetchedFaqs = querySnapshot.docs.map(doc => ({
-          ...doc.data(),
-          id: doc.id
-        })) as FAQ[];
-        setFaqs(fetchedFaqs);
+        const fetchedFaqs = querySnapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            question: data.question || '',
+            answer: data.answer || '',
+            order: typeof data.order === 'number' ? data.order : 0,
+            published: data.published !== false,
+            ...data
+          };
+        }) as FAQ[];
+        
+        // Filter published and sort by order
+        const activeFaqs = fetchedFaqs
+          .filter(faq => (faq as any).published !== false)
+          .sort((a, b) => ((a as any).order || 0) - ((b as any).order || 0));
+
+        setFaqs(activeFaqs);
       } catch (error) {
         console.error("Error fetching FAQs:", error);
       } finally {

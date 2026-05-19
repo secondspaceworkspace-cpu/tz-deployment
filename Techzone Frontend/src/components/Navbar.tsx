@@ -93,7 +93,16 @@ export function Navbar() {
           <div className={`flex items-center justify-between transition-all duration-500 ${(scrolled || !isHome) ? 'h-[72px]' : 'h-[84px]'}`}>
             {/* Left: Logo */}
             <div className="flex-initial flex justify-start">
-              <Link to="/" className="shrink-0 flex items-center ml-[-10px] md:ml-0">
+              <Link 
+                to="/" 
+                className="shrink-0 flex items-center ml-[-10px] md:ml-0"
+                onClick={(e) => {
+                  if (isHome) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+              >
                 <img
                   src="/images/techzone_logo.png"
                   alt="TechZone Logo"
@@ -230,8 +239,11 @@ function NavItem({
 
   const commonProps = {
     className: `nav-link ${isActive ? 'active' : ''} ${isMobile ? 'block' : ''}`,
-    onClick: () => {
-      if (!link.isRoute && !isHome) {
+    onClick: (e: React.MouseEvent) => {
+      if (link.isRoute && link.href === '/' && isHome) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (!link.isRoute && !isHome) {
         sessionStorage.setItem('scrollTo', link.href.substring(2));
       }
       setActiveLink(link.href);

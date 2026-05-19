@@ -151,12 +151,13 @@ function Home() {
 export default function App() {
   const location = useLocation();
 
-  useEffect(() => {
-    if (import.meta.env.DEV) {
-      console.log("Development mode: Auto-syncing data to Firestore...");
-      seedFirestore().catch(console.error);
-    }
-  }, []);
+  // Automatic seeding on DEV startup has been disabled because FAQs/Events are now managed dynamically from the Admin Panel.
+  // useEffect(() => {
+  //   if (import.meta.env.DEV) {
+  //     console.log("Development mode: Auto-syncing data to Firestore...");
+  //     seedFirestore().catch(console.error);
+  //   }
+  // }, []);
   
   return (
     <EnrollProvider>

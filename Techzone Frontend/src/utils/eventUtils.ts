@@ -11,7 +11,7 @@ export function isEventExpired(event: TechEvent): boolean {
     // 1. Get the start time from the time string
     // Example: "4:00 PM IST" -> "4:00 PM"
     // Example: "9:00 AM – 5:00 PM IST" -> "9:00 AM"
-    const timePart = event.time?.split('–')[0]?.split('IST')[0]?.trim();
+    const timePart = event.time?.split(/[–-]/)[0]?.split('IST')[0]?.trim();
     
     // 2. Create a Date object for the event
     // If no time is provided, assume end of day (23:59:59)

@@ -13,7 +13,9 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogClose,
 } from '@/components/ui/dialog';
+import { X } from 'lucide-react';
 import {
   Form,
   FormControl,
@@ -90,20 +92,25 @@ export function EnrollModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && closeModal()}>
-      <DialogContent className="sm:max-w-[425px] bg-background border-primary/20 shadow-2xl overflow-hidden">
+      <DialogContent className="sm:max-w-[380px] p-5 bg-background border-primary/20 shadow-2xl overflow-hidden [&>button:last-child]:hidden">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-pulse" />
         
+        <DialogClose className="absolute right-4 top-4 rounded-full bg-muted/50 p-2 text-muted-foreground transition-all duration-300 hover:bg-destructive hover:text-destructive-foreground hover:rotate-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </DialogClose>
+
         <DialogHeader>
-          <DialogTitle className="text-3xl font-heading font-bold text-primary flex items-center gap-2">
+          <DialogTitle className="text-2xl font-heading font-bold text-primary flex items-center gap-2">
             Ready to Start career in IT? 🚀
           </DialogTitle>
-          <DialogDescription className="text-muted-foreground text-lg leading-tight mt-2">
+          <DialogDescription className="text-muted-foreground text-sm leading-tight mt-1">
             Join the next generation of tech leaders! Tell us a bit about yourself to secure your spot.
           </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 pt-2">
             <FormField
               control={form.control}
               name="fullName"
@@ -183,10 +190,10 @@ export function EnrollModal() {
               )}
             />
 
-            <DialogFooter className="pt-6">
+            <DialogFooter className="pt-4">
               <Button 
                 type="submit" 
-                className="w-full h-12 text-lg font-bold text-primary-foreground shadow-xl shadow-primary/30 transition-all duration-500 hover:scale-[1.02] active:scale-[0.98] hover:shadow-primary/40"
+                className="w-full h-10 text-base font-bold text-primary-foreground shadow-xl shadow-primary/30 transition-all duration-500 hover:scale-[1.02] active:scale-[0.98] hover:shadow-primary/40"
                 style={{ background: 'var(--gradient-primary)' }}
                 disabled={isSubmitting}
               >
