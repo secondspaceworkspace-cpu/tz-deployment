@@ -53,6 +53,7 @@ export function Navbar() {
     { label: 'Home', href: '/', isRoute: true },
     { label: 'Courses', href: '/courses', isRoute: true },
     { label: 'Events', href: '/events', isRoute: true },
+    { label: 'Blogs', href: '/blogs', isRoute: true },
     { label: 'About', href: '/about', isRoute: true },
     { label: 'Contact', href: '/contact', isRoute: true },
   ];
@@ -185,7 +186,7 @@ export function Navbar() {
         >
           <div className="px-4 py-4 space-y-1">
             {links
-              .filter(l => ['Courses', 'Events', 'Contact'].includes(l.label))
+              .filter(l => ['Courses', 'Events', 'Blogs', 'Contact'].includes(l.label))
               .map(l => (
                 <NavItem 
                   key={l.href} 
