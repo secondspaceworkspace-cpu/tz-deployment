@@ -23,6 +23,13 @@ export function Courses() {
   const navigate = useNavigate();
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
+  const getCourseSortOrder = (course: Course): number => {
+    const candidateFields = [course.position, (course as any).order, (course as any).sortOrder, (course as any).rank, (course as any).index];
+    for (const field of candidateFields) {
+      if (typeof field === 'number' && Number.isFinite(field)) return field;
+    }
+    return 999;
+  };
 
   useEffect(() => {
     async function fetchCourses() {
@@ -78,8 +85,8 @@ export function Courses() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {courses.filter(c => (c.category || (demandCourseIds.includes(c.id) ? 'demand' : 'ai-integrated')) === 'demand')
                   .sort((a, b) => {
-                    const posA = typeof a.position === 'number' ? a.position : 999;
-                    const posB = typeof b.position === 'number' ? b.position : 999;
+                    const posA = getCourseSortOrder(a);
+                    const posB = getCourseSortOrder(b);
                     if (posA !== posB) {
                       return posA - posB;
                     }
@@ -148,8 +155,8 @@ export function Courses() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {courses.filter(c => (c.category || (demandCourseIds.includes(c.id) ? 'demand' : 'ai-integrated')) === 'ai-integrated')
                   .sort((a, b) => {
-                    const posA = typeof a.position === 'number' ? a.position : 999;
-                    const posB = typeof b.position === 'number' ? b.position : 999;
+                    const posA = getCourseSortOrder(a);
+                    const posB = getCourseSortOrder(b);
                     if (posA !== posB) {
                       return posA - posB;
                     }
@@ -213,4 +220,3 @@ export function Courses() {
     </section>
   );
 }
-
