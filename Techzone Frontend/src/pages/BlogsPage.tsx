@@ -15,6 +15,7 @@ export interface BlogPost {
   category: string;
   image: string;
   content?: string;
+  status?: string;
 }
 
 const containerVariants: Variants = {
@@ -58,7 +59,7 @@ export function BlogsPage() {
           ...data,
           date: dateString,
         } as BlogPost;
-      });
+      }).filter(blog => !blog.status || blog.status === 'published');
       setBlogs(blogsData);
       setLoading(false);
     }, (error) => {

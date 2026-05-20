@@ -16,8 +16,53 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Data from events.ts
+// Data from events.ts (with upcoming events)
 const eventsData = [
+  {
+    id: 'demo-class-may-23-2026',
+    title: 'Demo Class: Data Science, Analytics & AIML with Gen AI',
+    description: 'Join our comprehensive demo class covering Data Science, Data Analytics, and AI/ML — all powered by Generative AI. Experience our industry-standard curriculum and learn about live projects and internship opportunities.',
+    date: '2026-05-23',
+    time: '5:00 PM IST',
+    location: 'Second Floor, Synosoft Building, Beside Chicha\'s Restaurant, Lakdikapul, Hyd.',
+    image: '/images/AI workshop 23 May.jpeg',
+    type: 'upcoming',
+    registrationLink: '/contact',
+    featured: true
+  },
+  {
+    id: 'ai-summit-2026',
+    title: 'AI Summit 2026 — Future of Generative AI',
+    description: 'A full-day industry summit exploring the latest breakthroughs in Generative AI, large language models, and AI-driven product development. Featuring keynotes from industry leaders and live demos.',
+    date: '2026-07-20',
+    time: '9:00 AM – 5:00 PM IST',
+    location: 'Hyderabad',
+    image: '',
+    type: 'upcoming',
+    registrationLink: '/contact'
+  },
+  {
+    id: 'data-science-bootcamp-2026',
+    title: 'Data Science Weekend Bootcamp',
+    description: 'An intensive two-day hands-on bootcamp covering Python, Pandas, machine learning fundamentals, and model deployment. Ideal for beginners looking to fast-track their data career.',
+    date: '2026-08-09',
+    time: '9:00 AM – 4:00 PM IST',
+    location: 'Hyderabad',
+    image: '',
+    type: 'upcoming',
+    registrationLink: '/contact'
+  },
+  {
+    id: 'digital-marketing-webinar-2026',
+    title: 'Digital Marketing with AI — Free Webinar',
+    description: 'Join our free online webinar to discover how AI tools are reshaping digital marketing — from SEO automation to AI-generated ad creatives and social media analytics.',
+    date: '2026-08-22',
+    time: '6:00 PM – 7:30 PM IST',
+    location: 'Online',
+    image: '',
+    type: 'upcoming',
+    registrationLink: '/contact'
+  },
   {
     id: 'manuu-seminar-2026',
     title: 'Seminar: Exploring Opportunities in AI, Data Science and Big Data',
