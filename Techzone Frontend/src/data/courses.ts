@@ -35,6 +35,7 @@ export interface Course {
   quotation?: string;
   source?: string;
   category?: string;
+  position?: number;
 }
 
 export const courses: Course[] = [

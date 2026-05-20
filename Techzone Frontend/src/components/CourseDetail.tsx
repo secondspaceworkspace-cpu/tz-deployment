@@ -50,28 +50,13 @@ export function CourseDetail() {
         })) as Course[];
 
         // Sort according to requested order
-        const order = [
-          'data-analytics-gen-ai',
-          'data-science-gen-ai',
-          'gen-ai-engineering',
-          'aiml-engineering',
-          'data-engineering',
-          'digital-marketing-ai',
-          'agentic-app-dev',
-          'cyber-security-ai',
-          'cloud-ai',
-          'python-django-dev',
-          'ai-product-management',
-          'ai-essentials'
-        ];
-
         const sortedCourses = fetchedCourses.sort((a, b) => {
-          const aIdx = order.indexOf(a.id);
-          const bIdx = order.indexOf(b.id);
-          if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
-          if (aIdx !== -1) return -1;
-          if (bIdx !== -1) return 1;
-          return 0;
+          const posA = typeof a.position === 'number' ? a.position : 999;
+          const posB = typeof b.position === 'number' ? b.position : 999;
+          if (posA !== posB) {
+            return posA - posB;
+          }
+          return a.title.localeCompare(b.title);
         });
 
         setCourses(sortedCourses);

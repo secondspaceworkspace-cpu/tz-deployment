@@ -78,13 +78,12 @@ export function Courses() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {courses.filter(c => (c.category || (demandCourseIds.includes(c.id) ? 'demand' : 'ai-integrated')) === 'demand')
                   .sort((a, b) => {
-                    const order = ['data-analytics-gen-ai', 'data-science-gen-ai'];
-                    const aIdx = order.indexOf(a.id);
-                    const bIdx = order.indexOf(b.id);
-                    if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
-                    if (aIdx !== -1) return -1;
-                    if (bIdx !== -1) return 1;
-                    return 0;
+                    const posA = typeof a.position === 'number' ? a.position : 999;
+                    const posB = typeof b.position === 'number' ? b.position : 999;
+                    if (posA !== posB) {
+                      return posA - posB;
+                    }
+                    return a.title.localeCompare(b.title);
                   })
                   .map((course, i) => {
                   const originalIndex = courses.findIndex(oc => oc.id === course.id);
@@ -149,22 +148,12 @@ export function Courses() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {courses.filter(c => (c.category || (demandCourseIds.includes(c.id) ? 'demand' : 'ai-integrated')) === 'ai-integrated')
                   .sort((a, b) => {
-                    const order = [
-                      'data-engineering',
-                      'digital-marketing-ai',
-                      'agentic-app-dev',
-                      'cyber-security-ai',
-                      'cloud-ai',
-                      'python-django-dev',
-                      'ai-product-management',
-                      'ai-essentials'
-                    ];
-                    const aIdx = order.indexOf(a.id);
-                    const bIdx = order.indexOf(b.id);
-                    if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
-                    if (aIdx !== -1) return -1;
-                    if (bIdx !== -1) return 1;
-                    return 0;
+                    const posA = typeof a.position === 'number' ? a.position : 999;
+                    const posB = typeof b.position === 'number' ? b.position : 999;
+                    if (posA !== posB) {
+                      return posA - posB;
+                    }
+                    return a.title.localeCompare(b.title);
                   })
                   .map((course, i) => {
                   const originalIndex = courses.findIndex(oc => oc.id === course.id);
