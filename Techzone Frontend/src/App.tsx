@@ -31,6 +31,7 @@ import { EventRegistrationModal } from './components/EventRegistrationModal'
 import { BrochureModal } from './components/BrochureModal'
 import { events, TechEvent } from './data/events'
 import { seedFirestore } from './utils/seedData'
+import { GoogleAnalytics } from './components/GoogleAnalytics'
 
 if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual';
@@ -164,6 +165,7 @@ export default function App() {
     <EnrollProvider>
       <EventRegistrationProvider>
         <div className="min-h-screen bg-background text-foreground flex flex-col">
+        <GoogleAnalytics />
         <ScrollToTop />
         <URLParamHandler />
         <Navbar />
