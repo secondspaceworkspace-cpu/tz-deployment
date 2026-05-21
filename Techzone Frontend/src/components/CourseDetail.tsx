@@ -32,6 +32,13 @@ export function CourseDetail() {
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
+    document.body.classList.add('no-grid');
+    return () => {
+      document.body.classList.remove('no-grid');
+    };
+  }, []);
+
+  useEffect(() => {
     async function fetchData() {
       if (!courseId) return;
       setLoading(true);
@@ -118,10 +125,10 @@ export function CourseDetail() {
       <div className="flex flex-col lg:flex-row gap-12">
         {/* Course Navigation Sidebar */}
         <aside className="lg:w-72 shrink-0 hidden lg:block">
-          <div className="sticky top-28 bg-card/30 backdrop-blur-md rounded-3xl border border-primary/10 p-4 shadow-2xl shadow-primary/5">
+          <div className="sticky top-28 bg-card rounded-3xl border border-border p-4 shadow-xl shadow-foreground/5">
             <div className="mb-8 px-2">
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-1.5 h-6 bg-primary rounded-full shadow-[0_0_10px_rgba(0,210,255,0.5)]" />
+                <div className="w-1.5 h-6 bg-foreground rounded-full" />
                 <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Academy Programs</h3>
               </div>
               <p className="text-[10px] text-muted-foreground font-medium pl-3.5 italic">Select a course to explore</p>
@@ -136,20 +143,20 @@ export function CourseDetail() {
                     to={`/course/${c.id}`}
                     className={`group relative flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-500 border ${
                       isActive
-                        ? 'bg-primary/15 text-primary border-primary/30 shadow-[0_0_25px_rgba(0,210,255,0.1)] translate-x-2'
+                        ? 'bg-muted text-foreground border-border translate-x-2'
                         : 'text-muted-foreground hover:text-foreground hover:bg-muted/80 border-transparent hover:translate-x-1'
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="active-sidebar-indicator"
-                        className="absolute left-0 w-1.5 h-8 bg-primary rounded-r-full shadow-[4px_0_15px_rgba(0,210,255,0.6)]"
+                        className="absolute left-0 w-1.5 h-8 bg-foreground rounded-r-full"
                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
                       />
                     )}
                     
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
-                      isActive ? 'bg-primary/20 scale-110' : 'bg-muted group-hover:bg-primary/10 group-hover:scale-110'
+                      isActive ? 'bg-foreground/10 scale-110' : 'bg-muted group-hover:bg-foreground/5 group-hover:scale-110'
                     }`}>
                       <img 
                         src={c.imgUrl} 
@@ -161,7 +168,7 @@ export function CourseDetail() {
                     <span className="relative z-10 leading-tight">{c.title}</span>
                     
                     {!isActive && (
-                      <div className="absolute inset-0 rounded-2xl bg-primary/5 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 -z-10" />
+                      <div className="absolute inset-0 rounded-2xl bg-foreground/5 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 -z-10" />
                     )}
                   </Link>
                 );
@@ -170,11 +177,11 @@ export function CourseDetail() {
 
             </nav>
             
-            <div className="mt-8 p-5 rounded-2xl bg-gradient-to-br from-primary/10 to-transparent border border-primary/10 relative overflow-hidden group">
-              <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-primary/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
-              <p className="text-xs font-bold text-primary uppercase tracking-wider mb-2 relative z-10">Need Guidance?</p>
+            <div className="mt-8 p-5 rounded-2xl bg-muted/50 border border-border relative overflow-hidden group">
+              <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-foreground/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
+              <p className="text-xs font-bold text-foreground uppercase tracking-wider mb-2 relative z-10">Need Guidance?</p>
               <p className="text-[11px] text-muted-foreground leading-relaxed mb-4 relative z-10">Talk to our experts about your career path.</p>
-              <Link to="/contact" className="text-xs font-bold text-primary hover:underline flex items-center gap-1 relative z-10">
+              <Link to="/contact" className="text-xs font-bold text-foreground hover:underline flex items-center gap-1 relative z-10">
                 Contact Admissions <ArrowLeft size={10} className="rotate-180" />
               </Link>
             </div>
@@ -197,9 +204,9 @@ export function CourseDetail() {
           <div className="lg:hidden mb-8">
             <Drawer>
               <DrawerTrigger asChild>
-                <button className="w-full flex items-center justify-between px-6 py-4 rounded-2xl bg-card/50 backdrop-blur-md border border-primary/10 text-foreground font-bold shadow-lg active:scale-[0.98] transition-all">
+                <button className="w-full flex items-center justify-between px-6 py-4 rounded-2xl bg-card border border-border text-foreground font-bold shadow-md active:scale-[0.98] transition-all">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                    <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-foreground">
                       <List size={18} />
                     </div>
                     <span>All Courses</span>
@@ -207,12 +214,12 @@ export function CourseDetail() {
                   <ChevronDown size={18} className="text-muted-foreground" />
                 </button>
               </DrawerTrigger>
-              <DrawerContent className="bg-background border-primary/10">
-                <DrawerHeader className="border-b border-primary/5 pb-4">
+              <DrawerContent className="bg-background border-border">
+                <DrawerHeader className="border-b border-border pb-4">
                   <div className="flex items-center justify-between">
                     <DrawerTitle className="font-heading font-bold text-xl">Academy Programs</DrawerTitle>
                     <DrawerClose asChild>
-                      <button className="p-2 rounded-full bg-muted hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all">
+                      <button className="p-2 rounded-full bg-muted hover:bg-foreground/5 text-muted-foreground hover:text-foreground transition-all">
                         <X size={20} />
                       </button>
                     </DrawerClose>
@@ -228,12 +235,12 @@ export function CourseDetail() {
                           to={`/course/${c.id}`}
                           className={`flex items-center gap-4 px-4 py-4 rounded-2xl text-sm font-bold transition-all duration-300 border ${
                             isActive
-                              ? 'bg-primary/10 text-primary border-primary/20 shadow-inner'
+                              ? 'bg-muted text-foreground border-border shadow-inner'
                               : 'text-muted-foreground hover:text-foreground hover:bg-muted/50 border-transparent'
                           }`}
                         >
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
-                            isActive ? 'bg-primary/20 scale-105' : 'bg-muted'
+                            isActive ? 'bg-foreground/10 scale-105' : 'bg-muted'
                           }`}>
                             <img 
                               src={c.imgUrl} 
@@ -242,7 +249,7 @@ export function CourseDetail() {
                             />
                           </div>
                           <span className="flex-1 leading-tight">{c.title}</span>
-                          {isActive && <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(0,210,255,0.8)]" />}
+                          {isActive && <div className="w-1.5 h-1.5 rounded-full bg-foreground" />}
                         </Link>
                       );
                     })}

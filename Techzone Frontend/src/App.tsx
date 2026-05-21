@@ -164,7 +164,7 @@ export default function App() {
   return (
     <EnrollProvider>
       <EventRegistrationProvider>
-        <div className="min-h-screen bg-background text-foreground flex flex-col">
+        <div className="min-h-screen bg-background text-foreground flex flex-col relative">
         <GoogleAnalytics />
         <ScrollToTop />
         <URLParamHandler />

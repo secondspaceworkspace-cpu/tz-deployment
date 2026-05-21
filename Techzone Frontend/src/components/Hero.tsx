@@ -230,7 +230,7 @@ export function Hero() {
                 className="text-[28px] xs:text-3xl sm:text-5xl md:text-5xl lg:text-7xl font-heading font-bold leading-[1.2] text-white drop-shadow-lg"
               >
                 Learn AI &amp; Become Part of the{' '}
-                <span className="text-accent-yellow">AI Revolution</span>
+                <span className="text-accent-cyan">AI Revolution</span>
               </motion.h1>
 
               <motion.div
@@ -238,7 +238,7 @@ export function Hero() {
                 variants={fadeUp}
                 initial="hidden"
                 animate={inView ? 'visible' : 'hidden'}
-                className="text-xl sm:text-2xl md:text-3xl font-bold text-accent-cyan tracking-wider uppercase drop-shadow-md"
+                className="text-xl sm:text-2xl md:text-3xl font-bold text-accent-yellow tracking-wider uppercase drop-shadow-md"
               >
                 Learn AI or get replaced by AI
               </motion.div>

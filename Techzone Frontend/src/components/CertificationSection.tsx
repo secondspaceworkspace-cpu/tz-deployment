@@ -31,7 +31,7 @@ export function CertificationSection() {
   const { openModal } = useEnroll();
 
   return (
-    <section className="pt-10 md:pt-16 pb-10 md:pb-12 px-4 bg-muted/30 relative overflow-hidden">
+    <section className="pt-10 md:pt-16 pb-10 md:pb-12 px-4 bg-transparent relative overflow-hidden">
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -mr-48 -mt-48" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -ml-48 -mb-48" />
@@ -99,9 +99,8 @@ export function CertificationSection() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative rounded-3xl overflow-hidden p-8 md:p-12 text-center"
+          className="relative p-8 md:p-12 text-center"
         >
-          <div className="absolute inset-0 bg-primary/5 backdrop-blur-md border border-primary/10" />
           <div className="relative z-10 flex flex-col items-center">
             <blockquote className="text-2xl md:text-3xl font-heading font-medium italic text-foreground max-w-4xl">
               “IBM and Google certified professionals are <span className="text-primary font-bold not-italic">60% more likely</span> to be shortlisted in top MNC interviews.”

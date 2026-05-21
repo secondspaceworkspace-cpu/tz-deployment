@@ -39,7 +39,7 @@ export function Branches() {
   }, []);
 
   return (
-    <section id="our-branches" className="pt-8 pb-16 md:pt-12 md:pb-24 px-4 bg-secondary">
+    <section id="our-branches" className="pt-8 pb-16 md:pt-12 md:pb-24 px-4 bg-transparent">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider bg-primary/10 px-4 py-1 rounded-full mb-4">Locations</span>

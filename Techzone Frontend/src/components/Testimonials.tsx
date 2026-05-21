@@ -61,7 +61,7 @@ export function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="py-16 md:py-24 px-4 bg-secondary overflow-hidden" ref={ref}>
+    <section id="testimonials" className="py-16 md:py-24 px-4 bg-transparent overflow-hidden" ref={ref}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="text-center mb-12"

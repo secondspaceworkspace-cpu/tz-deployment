@@ -15,7 +15,7 @@ export function About() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="about" className="py-16 md:py-24 px-4 bg-secondary" ref={ref}>
+    <section id="about" className="py-16 md:py-24 px-4 bg-transparent" ref={ref}>
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Text side */}
