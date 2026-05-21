@@ -51,8 +51,9 @@ export function Footer() {
           <div>
             <h4 className="font-heading font-semibold mb-2 !text-white" style={{ color: 'white' }}>Courses</h4>
             <ul className="space-y-1 text-sm !text-white/70" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
-              {courses
-                .filter(course => ['gen-ai-engineering', 'aiml-engineering'].includes(course.id))
+              {['gen-ai-engineering', 'data-analytics-gen-ai', 'data-science-gen-ai', 'aiml-engineering']
+                .map(id => courses.find(c => c.id === id))
+                .filter((course): course is Course => !!course)
                 .map((course) => (
                 <li key={course.id}>
                   <Link 
