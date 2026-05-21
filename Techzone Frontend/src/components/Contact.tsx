@@ -54,7 +54,15 @@ export function Contact() {
         description: 'Thank you for your interest! Our career counselor will get back to you within 24 hours to discuss your personalized learning plan.' 
       });
 
-      // 3. Reset form
+      // 3. Track custom event in GA4
+      if (window.gtag) {
+        window.gtag('event', 'form_Submit', {
+          form_name: 'request_callback',
+          course: form.course
+        });
+      }
+
+      // 4. Reset form
       setForm({ name: '', phone: '', email: '', course: '', time: 'Anytime' });
     } catch (error) {
       console.error("Error saving lead:", error);
@@ -199,6 +207,13 @@ export function Contact() {
               href={`https://wa.me/916304872757?text=${whatsappMsg}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                if (window.gtag) {
+                  window.gtag('event', 'click_whatsapp', {
+                    location: 'contact_section'
+                  });
+                }
+              }}
               className="flex items-center justify-center gap-2 w-full rounded-xl py-4 text-base font-semibold gentle-animation text-white hover:shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:-translate-y-1 active:scale-95"
               style={{ background: 'linear-gradient(135deg, #25d366, #128c7e)' }}
             >

@@ -115,6 +115,14 @@ export function EventRegistrationModal() {
         description: "We've received your registration. A confirmation email has been sent to your inbox. See you at the event",
       });
 
+      if (window.gtag) {
+        window.gtag('event', 'form_Submit', {
+          form_name: 'event_registration',
+          event_title: values.eventTitle,
+          event_id: selectedEvent?.id
+        });
+      }
+
       form.reset();
       closeEventModal();
     } catch (error) {

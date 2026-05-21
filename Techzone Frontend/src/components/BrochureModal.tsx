@@ -79,6 +79,14 @@ export function BrochureModal() {
         description: "Redirecting you to the course brochure...",
       });
       
+      if (window.gtag) {
+        window.gtag('event', 'form_Submit', {
+          form_name: 'brochure_download',
+          course: values.courseTopic,
+          course_id: selectedCourseId
+        });
+      }
+      
       const brochureUrl = `/brochure/${selectedCourseId}`;
       form.reset();
       closeBrochureModal();

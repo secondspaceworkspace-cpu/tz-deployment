@@ -78,6 +78,14 @@ export function EnrollModal() {
         description: "Your journey starts now! Our experts will contact you shortly.",
       });
       
+      if (window.gtag) {
+        window.gtag('event', 'form_Submit', {
+          form_name: 'course_enrollment',
+          course: values.courseName,
+          source: selectedCourse ? "course_page" : "navbar"
+        });
+      }
+      
       form.reset();
       closeModal();
     } catch (error) {
