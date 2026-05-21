@@ -9,6 +9,8 @@ jobs:
       - name: Install dependencies
         run: cd "Techzone Frontend" && npm install
       - name: Build
+        env:
+          VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID || vars.VITE_GA_MEASUREMENT_ID }}
         run: cd "Techzone Frontend" && npm run build
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
