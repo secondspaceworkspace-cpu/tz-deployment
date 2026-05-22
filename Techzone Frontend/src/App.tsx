@@ -153,7 +153,6 @@ function Home() {
 export default function App() {
   const location = useLocation();
 
-  // Automatic seeding on DEV startup has been disabled because FAQs/Events are now managed dynamically from the Admin Panel.
   // useEffect(() => {
   //   if (import.meta.env.DEV) {
   //     console.log("Development mode: Auto-syncing data to Firestore...");

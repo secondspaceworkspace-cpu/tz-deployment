@@ -1,5 +1,5 @@
 import { db } from "../lib/firebase";
-import { collection, doc, setDoc } from "firebase/firestore";
+import { collection, doc, setDoc, Timestamp } from "firebase/firestore";
 
 // --- Static Data Objects ---
 
@@ -352,6 +352,88 @@ const EVENTS = [
   },
 ];
 
+// --- Static Blogs Data ---
+const BLOGS = [
+  {
+    id: 'hyderabad-ai-boom',
+    title: 'The Hyderabad AI Boom: Inside the City\'s High-Paying AIML & GenAI Roles',
+    excerpt: 'Hyderabad has rapidly evolved into one of India’s top tech centers for AI and Machine Learning. Discover the local salary ranges (from ₹6 to ₹35+ LPA) and the key tech companies actively hiring AIML talent in HITEC City and Gachibowli.',
+    author: 'Career Advisor',
+    date: 'May 22, 2026',
+    createdAt: Timestamp.fromDate(new Date("2026-05-22T10:00:00Z")),
+    readTime: '6 min read',
+    category: 'Careers & Salaries',
+    image: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=800&q=80',
+    articleUrl: 'https://www.ambitionbox.com/salaries/ai-engineer-salary/hyderabad-location',
+    status: 'published'
+  },
+  {
+    id: 'transitioning-data-science',
+    title: 'Transitioning to Data Science: The Skill Roadmap for ₹12+ LPA Careers',
+    excerpt: 'The demand for skilled Data Scientists in India is at an all-time high. Learn the structured roadmap—combining SQL, Python, machine learning, and business intelligence—needed to stand out and break into mid-level positions.',
+    author: 'Coursera Editorial',
+    date: 'May 21, 2026',
+    createdAt: Timestamp.fromDate(new Date("2026-05-21T10:00:00Z")),
+    readTime: '8 min read',
+    category: 'Career Guide',
+    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
+    articleUrl: 'https://www.coursera.org/articles/how-to-become-a-data-scientist',
+    status: 'published'
+  },
+  {
+    id: 'agentic-ai-developers',
+    title: 'Agentic AI Developers: India\'s Newest and Most In-Demand Tech Job',
+    excerpt: 'With the release of autonomous frameworks like LangGraph and CrewAI, companies are now hiring specifically for Agentic AI Developers. Explore what this role entails, what skills are required, and why it\'s commanding a premium.',
+    author: 'AI Recruiter',
+    date: 'May 23, 2026',
+    createdAt: Timestamp.fromDate(new Date("2026-05-23T10:00:00Z")),
+    readTime: '5 min read',
+    category: 'Job Trends',
+    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
+    articleUrl: 'https://blog.langchain.dev/langgraph/',
+    status: 'published'
+  },
+  {
+    id: 'demystifying-data-analytics',
+    title: 'Demystifying Data Analytics: Landing High-Paying Roles in Tech Hubs',
+    excerpt: 'Data Analysts are the bridge between raw data and business decisions. Discover how to leverage Excel, Power BI, SQL, and Python to land high-paying roles starting from ₹6 to ₹12 LPA in Hyderabad, Bangalore, and Pune.',
+    author: 'Data Mentor',
+    date: 'May 19, 2026',
+    createdAt: Timestamp.fromDate(new Date("2026-05-19T10:00:00Z")),
+    readTime: '6 min read',
+    category: 'Data Analytics',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+    articleUrl: 'https://www.simplilearn.com/tutorials/data-analytics-tutorial/how-to-become-a-data-analyst',
+    status: 'published'
+  },
+  {
+    id: 'llamaindex-workflows',
+    title: 'Introducing LlamaIndex Workflows: Building Event-Driven Agentic AI',
+    excerpt: 'Standard RAG pipelines are transitioning into autonomous, event-driven agentic workflows. Discover how LlamaIndex Workflows enable loops, branching, and stateful multi-step AI reasoning for enterprise applications.',
+    author: 'LlamaIndex Blog',
+    date: 'May 18, 2026',
+    createdAt: Timestamp.fromDate(new Date("2026-05-18T10:00:00Z")),
+    readTime: '7 min read',
+    category: 'Agentic AI',
+    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80',
+    articleUrl: 'https://www.llamaindex.ai/blog/introducing-workflows-beta-a-new-way-to-create-complex-ai-applications-with-llamaindex',
+    status: 'published'
+  },
+  {
+    id: 'learning-ai-courses',
+    title: 'How to Learn Artificial Intelligence: A Complete Guide to Top AI Courses',
+    excerpt: 'Interested in launching a career in AI but don\'t know where to start? Explore the step-by-step path to learn python, data science, and machine learning, plus the top online courses and professional certificates.',
+    author: 'Developer Relations',
+    date: 'May 17, 2026',
+    createdAt: Timestamp.fromDate(new Date("2026-05-17T10:00:00Z")),
+    readTime: '5 min read',
+    category: 'AI Courses',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    articleUrl: 'https://www.coursera.org/articles/how-to-learn-artificial-intelligence',
+    status: 'published'
+  }
+];
+
 // --- Seeding Logic ---
 
 export async function seedFirestore() {
@@ -408,6 +490,22 @@ export async function seedFirestore() {
     for (const event of EVENTS) {
       await setDoc(doc(db, "events", event.id), event);
       console.log(`Seeded Event: ${event.title}`);
+    }
+
+    // 6. Seed Blogs
+    // Cleanup obsolete blogs
+    const blogSnapshot = await getDocs(collection(db, "blogs"));
+    const currentBlogIds = BLOGS.map(b => b.id);
+    for (const docSnap of blogSnapshot.docs) {
+      if (!currentBlogIds.includes(docSnap.id)) {
+        await deleteDoc(doc(db, "blogs", docSnap.id));
+        console.log(`Deleted obsolete Blog: ${docSnap.id}`);
+      }
+    }
+
+    for (const blog of BLOGS) {
+      await setDoc(doc(db, "blogs", blog.id), blog);
+      console.log(`Seeded Blog: ${blog.title}`);
     }
 
     console.log("Firestore Seeding Completed Successfully!");

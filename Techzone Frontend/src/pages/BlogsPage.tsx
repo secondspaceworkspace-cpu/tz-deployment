@@ -16,6 +16,7 @@ export interface BlogPost {
   image: string;
   content?: string;
   status?: string;
+  articleUrl?: string;
 }
 
 const containerVariants: Variants = {
@@ -92,13 +93,13 @@ export function BlogsPage() {
           className="text-center mb-16 relative"
         >
           <span className="inline-block text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4 bg-primary/10 px-6 py-1.5 rounded-full">
-            Our Perspectives
+            Industry Updates
           </span>
           <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-            TechZone <span className="gradient-text">Insights</span>
+            Tech &amp; AI <span className="gradient-text">Trends</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Stay ahead of the curve. Dive into our latest articles on software engineering, design patterns, and tech career growth.
+            Stay ahead of the curve. Dive into the latest articles on software engineering, design patterns, and tech career growth.
           </p>
         </motion.div>
 
@@ -126,44 +127,54 @@ export function BlogsPage() {
               className="mb-16"
             >
               {blogs.slice(0, 1).map((post) => (
-                <motion.div 
+                <motion.a 
                   key={post.id}
+                  href={post.articleUrl || "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variants={itemVariants}
-                  className="glass-card rounded-3xl overflow-hidden flex flex-col lg:flex-row group cursor-pointer relative"
+                  whileHover={{ y: -12, scale: 1.015 }}
+                  className="glass-card rounded-3xl overflow-hidden flex flex-col lg:flex-row group cursor-pointer relative block border border-white/10 hover:border-[var(--accent-cyan)]/35 hover:shadow-[0_25px_50px_rgba(0,210,255,0.22)] transition-all duration-500"
                 >
+                  {/* Glowing Top Border */}
+                  <div className="absolute top-0 left-0 w-full h-[4px] bg-gradient-to-r from-[var(--brand-blue)] to-[var(--accent-cyan)] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left z-20" />
+
                   {/* Hover Glow Effect */}
                   <div className="absolute inset-0 bg-gradient-to-r from-[var(--brand-blue)]/0 to-[var(--accent-cyan)]/0 group-hover:from-[var(--brand-blue)]/5 group-hover:to-[var(--accent-cyan)]/5 transition-all duration-500 z-0 pointer-events-none" />
+
+                  {/* Shimmer reflection sweep */}
+                  <div className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/15 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none z-30" />
 
                   <div className="w-full lg:w-1/2 h-[300px] lg:h-[450px] overflow-hidden z-10 relative">
                     <img 
                       src={post.image || "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"} 
                       alt={post.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute top-6 left-6 z-20">
-                      <span className="px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white text-sm font-medium">
+                      <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[var(--brand-blue)] to-[var(--accent-cyan)] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-black/25">
                         {post.category || "General"}
                       </span>
                     </div>
                   </div>
                   
                   <div className="w-full lg:w-1/2 p-8 md:p-12 flex flex-col justify-center z-10">
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
+                    <div className="flex items-center gap-4 text-sm text-[var(--brand-blue)]/75 mb-6">
                       <div className="flex items-center gap-1.5">
-                        <Calendar size={16} className="text-[var(--accent-cyan)]" />
+                        <Calendar size={16} className="text-[var(--brand-blue)]/75" />
                         <span>{post.date}</span>
                       </div>
                       <div className="w-1 h-1 rounded-full bg-border" />
                       <div className="flex items-center gap-1.5">
-                        <Clock size={16} className="text-[var(--accent-cyan)]" />
+                        <Clock size={16} className="text-[var(--brand-blue)]/75" />
                         <span>{post.readTime || "5 min read"}</span>
                       </div>
                     </div>
                     
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4 group-hover:text-[var(--accent-cyan)] transition-colors duration-300">
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[var(--brand-blue)]">
                       {post.title}
                     </h2>
-                    <p className="text-muted-foreground text-lg mb-8 line-clamp-3">
+                    <p className="text-[var(--brand-blue)]/80 text-lg mb-8 line-clamp-3">
                       {post.excerpt}
                     </p>
                     
@@ -172,15 +183,15 @@ export function BlogsPage() {
                         <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[var(--brand-blue)] to-[var(--accent-cyan)] flex items-center justify-center text-white font-bold">
                           {post.author ? post.author.charAt(0) : "T"}
                         </div>
-                        <span className="font-medium">{post.author || "TechZone Team"}</span>
+                        <span className="font-medium text-[var(--brand-blue)]">{post.author || "Industry Contributor"}</span>
                       </div>
                       
-                      <span className="flex items-center gap-2 text-[var(--accent-cyan)] font-semibold group-hover:translate-x-2 transition-transform duration-300">
-                        Read Article <ArrowRight size={18} />
+                      <span className="flex items-center gap-2 text-[var(--brand-blue)] font-semibold">
+                        Read Article <ArrowRight size={18} className="transform group-hover:translate-x-2 transition-transform duration-300" />
                       </span>
                     </div>
                   </div>
-                </motion.div>
+                </motion.a>
               ))}
             </motion.div>
 
@@ -193,19 +204,29 @@ export function BlogsPage() {
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               >
                 {blogs.slice(1).map((post) => (
-                  <motion.div
+                  <motion.a
                     key={post.id}
+                    href={post.articleUrl || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     variants={itemVariants}
-                    className="glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer"
+                    whileHover={{ y: -12, scale: 1.03 }}
+                    className="glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer block border border-white/10 hover:border-[var(--accent-cyan)]/35 hover:shadow-[0_20px_40px_rgba(0,210,255,0.18)] transition-all duration-500 relative"
                   >
+                    {/* Glowing Top Border */}
+                    <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[var(--brand-blue)] to-[var(--accent-cyan)] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left z-20" />
+
+                    {/* Shimmer reflection sweep */}
+                    <div className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/15 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none z-30" />
+
                     <div className="h-56 overflow-hidden relative">
                       <img 
                         src={post.image || "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"} 
                         alt={post.title} 
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute top-4 left-4 z-10">
-                        <span className="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white text-xs font-medium">
+                        <span className="px-3 py-1 rounded-full bg-gradient-to-r from-[var(--brand-blue)] to-[var(--accent-cyan)] text-white text-[10px] font-bold uppercase tracking-wider shadow-md shadow-black/25">
                           {post.category || "General"}
                         </span>
                       </div>
@@ -213,22 +234,22 @@ export function BlogsPage() {
                     
                     <div className="p-6 flex flex-col flex-1 relative bg-card">
                       {/* Subtle inner hover glow */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-blue)]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-tr from-[var(--brand-blue)]/5 via-[var(--accent-cyan)]/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                      <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4 relative z-10">
+                      <div className="flex items-center gap-3 text-xs text-[var(--brand-blue)]/75 mb-4 relative z-10">
                         <span className="flex items-center gap-1">
-                          <Calendar size={14} className="text-[var(--accent-cyan)]" /> {post.date}
+                          <Calendar size={14} className="text-[var(--brand-blue)]/75" /> {post.date}
                         </span>
                         <div className="w-1 h-1 rounded-full bg-border" />
                         <span className="flex items-center gap-1">
-                          <Clock size={14} className="text-[var(--accent-cyan)]" /> {post.readTime || "5 min read"}
+                          <Clock size={14} className="text-[var(--brand-blue)]/75" /> {post.readTime || "5 min read"}
                         </span>
                       </div>
                       
-                      <h3 className="text-xl font-bold mb-3 group-hover:text-[var(--accent-cyan)] transition-colors duration-300 relative z-10">
+                      <h3 className="text-xl font-bold mb-3 text-[var(--brand-blue)] relative z-10">
                         {post.title}
                       </h3>
-                      <p className="text-muted-foreground text-sm mb-6 line-clamp-3 relative z-10 flex-1">
+                      <p className="text-[var(--brand-blue)]/80 text-sm mb-6 line-clamp-3 relative z-10 flex-1">
                         {post.excerpt}
                       </p>
                       
@@ -237,13 +258,15 @@ export function BlogsPage() {
                           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[var(--brand-blue)] to-[var(--accent-cyan)] flex items-center justify-center text-white font-bold text-xs">
                             {post.author ? post.author.charAt(0) : "T"}
                           </div>
-                          <span className="text-sm font-medium">{post.author || "TechZone Team"}</span>
+                          <span className="text-sm font-medium text-[var(--brand-blue)]">{post.author || "Industry Contributor"}</span>
                         </div>
                         
-                        <ArrowRight size={20} className="text-[var(--accent-cyan)] opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                        <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--brand-blue)]">
+                          Read <ArrowRight size={16} className="transform group-hover:translate-x-2 transition-transform duration-300" />
+                        </span>
                       </div>
                     </div>
-                  </motion.div>
+                  </motion.a>
                 ))}
               </motion.div>
             )}
