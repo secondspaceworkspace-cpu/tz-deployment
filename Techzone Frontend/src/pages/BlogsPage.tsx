@@ -111,7 +111,7 @@ export function BlogsPage() {
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-20"
+            className="text-center py-20 glass-card rounded-3xl"
           >
             <h3 className="text-2xl font-bold mb-2">Check back soon!</h3>
             <p className="text-muted-foreground">We are preparing some amazing insights for you.</p>
