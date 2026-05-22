@@ -249,7 +249,7 @@ export function Events() {
           initial={{ opacity: 0, y: 40 }}
           animate={ctaInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-5xl mx-auto rounded-[32px] px-8 py-16 text-center relative overflow-hidden glass-card border border-primary/10"
+          className="max-w-5xl mx-auto px-8 py-16 text-center relative"
         >
           {/* Decorative gradients */}
           <div className="absolute inset-0 pointer-events-none">
