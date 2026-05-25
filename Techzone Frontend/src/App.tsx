@@ -16,6 +16,7 @@ import { EventsPage } from './pages/EventsPage'
 import { BrochurePage } from './pages/BrochurePage'
 import { FAQSection } from './components/FAQSection'
 import { BlogsPage } from './pages/BlogsPage'
+import { BlogDetailPage } from './pages/BlogDetailPage'
 
 import { Gallery } from './components/Gallery'
 import { SocialSidebar } from './components/SocialSidebar'
@@ -179,6 +180,7 @@ export default function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/events" element={<EventsPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/blog/:id" element={<BlogDetailPage />} />
             <Route path="/brochure/:courseId" element={<BrochurePage />} />
             <Route path="/course/:courseId" element={<CourseDetail />} />
           </Routes>
