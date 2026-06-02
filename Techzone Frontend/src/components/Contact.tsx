@@ -1,82 +1,11 @@
-import { useState } from 'react';
-import { Send, Phone, Mail, MapPin, MessageCircle, ArrowRight, Loader2 } from 'lucide-react';
-import { Button } from './ui/button';
-import { useToast } from '@/hooks/use-toast';
-import { db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
 
 export function Contact() {
-  const { toast } = useToast();
-  const [form, setForm] = useState({ name: '', phone: '', email: '', course: '', time: 'Anytime' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const courses = [
-    'Data Science with Generative AI',
-    'Data Analytics with Generative AI',
-    'AI & ML with Generative AI',
-    'Prompt Engineering',
-    'Data Engineering',
-    'Digital Marketing with AI',
-  ];
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.course || !form.time) {
-      toast({ title: 'Please fill all required fields', variant: 'destructive' });
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      toast({ title: 'Please enter a valid email', variant: 'destructive' });
-      return;
-    }
-    if (form.phone.replace(/\D/g, '').length < 10) {
-      toast({ title: 'Please enter a valid phone number', variant: 'destructive' });
-      return;
-    }
-    
-    setIsSubmitting(true);
-
-    try {
-      // 1. Save to Firestore 'callback_requests' collection
-      await addDoc(collection(db, "callback_requests"), {
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim(),
-        course: form.course,
-        preferredTime: form.time,
-        status: 'new', // Default status for admin dashboard
-        createdAt: serverTimestamp()
-      });
-
-      // 2. Show user success feedback
-      toast({ 
-        title: '🎉 Request Submitted Successfully!', 
-        description: 'Thank you for your interest! Our career counselor will get back to you within 24 hours to discuss your personalized learning plan.' 
-      });
-
-      // 3. Track custom event in GA4
-      if (window.gtag) {
-        window.gtag('event', 'form_Submit', {
-          form_name: 'request_callback',
-          course: form.course
-        });
-      }
-
-      // 4. Reset form
-      setForm({ name: '', phone: '', email: '', course: '', time: 'Anytime' });
-    } catch (error) {
-      console.error("Error saving lead:", error);
-      toast({ 
-        title: 'Something went wrong', 
-        description: 'Failed to save your request. Please try again or chat on WhatsApp directly.',
-        variant: 'destructive' 
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   const whatsappMsg = encodeURIComponent('Hi, I want to know more about your courses at TechZone Academy.');
+
+  // The deployed URL of your CRM, or fallback to localhost for testing
+  const crmDomain = import.meta.env.VITE_CRM_URL || "http://localhost:5173";
+  const iframeSrc = `${crmDomain}/forms/embed/default`;
 
   return (
     <section id="contact" className="py-16 md:py-24 px-4 bg-background">
@@ -92,81 +21,16 @@ export function Contact() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Form */}
-          <div className="glass-card rounded-2xl p-5 sm:p-8">
-            <h3 className="font-heading font-semibold text-xl text-foreground mb-6">Request a Callback</h3>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Full Name</label>
-                <input
-                  type="text"
-                  maxLength={100}
-                  value={form.name}
-                  onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
-                  className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary gentle-animation"
-                  placeholder="Enter your name"
-                />
-              </div>
-              <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Phone Number</label>
-                <input
-                  type="tel"
-                  maxLength={15}
-                  value={form.phone}
-                  onChange={e => setForm(p => ({ ...p, phone: e.target.value }))}
-                  className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary gentle-animation"
-                  placeholder="+91 XXXXX XXXXX"
-                />
-              </div>
-              <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Email Address</label>
-                <input
-                  type="email"
-                  maxLength={255}
-                  value={form.email}
-                  onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
-                  className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary gentle-animation"
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Select Course</label>
-                <select
-                  value={form.course}
-                  onChange={e => setForm(p => ({ ...p, course: e.target.value }))}
-                  className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary gentle-animation"
-                >
-                  <option value="">Choose a course...</option>
-                  {courses.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Preferred Call Time</label>
-                <select
-                  value={form.time}
-                  onChange={e => setForm(p => ({ ...p, time: e.target.value }))}
-                  className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary gentle-animation"
-                >
-                  <option value="Anytime">Anytime</option>
-                  <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
-                  <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
-                  <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
-                </select>
-              </div>
-              <Button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="w-full text-primary-foreground py-6 text-base gap-2 rounded-xl font-semibold mt-2 hover:shadow-[0_0_20px_rgba(0,210,255,0.4)] hover:-translate-y-1 transition-all duration-300 active:scale-95 disabled:opacity-70" 
-                style={{ background: 'var(--gradient-primary)' }}
-              >
-                {isSubmitting ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <Send size={18} />
-                )}
-                {isSubmitting ? 'Sending Request...' : 'Get Free Counseling'}
-              </Button>
-            </form>
+          {/* Form Replaced by CRM IFrame */}
+          <div className="w-full flex items-start justify-center">
+            <iframe 
+              src={iframeSrc}
+              width="100%" 
+              height="700px" 
+              style={{ border: 'none', borderRadius: '16px', background: 'transparent' }}
+              loading="lazy"
+              title="Student Enrollment Form"
+            ></iframe>
           </div>
 
           {/* Info */}
