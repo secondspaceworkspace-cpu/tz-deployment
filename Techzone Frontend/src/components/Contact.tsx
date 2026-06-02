@@ -3,8 +3,8 @@ import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
 export function Contact() {
   const whatsappMsg = encodeURIComponent('Hi, I want to know more about your courses at TechZone Academy.');
 
-  // The deployed URL of your CRM, or fallback to localhost for testing
-  const crmDomain = import.meta.env.VITE_CRM_URL || "http://localhost:5173";
+  // The deployed URL of your CRM, or fallback to Firebase Live URL for testing
+  const crmDomain = import.meta.env.VITE_CRM_URL || "https://crm-iframe-8a219.web.app";
   const iframeSrc = `${crmDomain}/forms/embed/default`;
 
   return (
